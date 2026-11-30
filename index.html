@@ -797,27 +797,42 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
 @media(max-width:760px){.size-chart-card{min-height:350px!important}}
 
 
-/* CUP SYSTEM — one unified dimensional illustration; previous cup CSS removed */
-.chart-cup,.white-cup{position:relative!important;isolation:isolate!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:rotate(-1deg)!important}
-.chart-cup{width:112px!important;height:156px!important;margin:2rem auto 1rem!important}
-.size-medium .chart-cup{width:120px!important;height:166px!important;margin-top:1.7rem!important}
-.size-large .chart-cup{width:128px!important;height:180px!important;margin-top:1.4rem!important}
-.chart-cup::before,.white-cup::before{content:""!important;position:absolute!important;left:9%!important;right:9%!important;top:15px!important;bottom:1px!important;z-index:3!important;border:3px solid #171414!important;border-top:0!important;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)!important;background:linear-gradient(90deg,rgba(25,16,20,.34) 0%,rgba(255,255,255,.22) 18%,rgba(255,255,255,.55) 46%,rgba(25,16,20,.18) 78%,rgba(25,16,20,.4) 100%)!important;filter:drop-shadow(2px 3px 1px rgba(0,0,0,.13))!important}
-.chart-drink,.white-cup .cup-fill{position:absolute!important;left:13%!important;right:13%!important;width:74%!important;bottom:5%!important;height:78%!important;z-index:2!important;border:1px solid rgba(25,15,20,.5)!important;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)!important;border-radius:0!important;background-color:#f26998!important;background-image:radial-gradient(rgba(255,255,255,.45) 1px,transparent 1.7px),radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.8px),linear-gradient(90deg,rgba(0,0,0,.16),transparent 24%,rgba(255,255,255,.24) 52%,rgba(0,0,0,.14))!important;background-size:10px 12px,16px 17px,100% 100%!important}
-.size-medium .chart-drink{background-color:#f4c936!important}
-.size-large .chart-drink{background-color:#963bd1!important}
-.chart-cup::after,.white-cup .cup-lid{content:""!important;position:absolute!important;top:3px!important;left:-3%!important;right:-3%!important;width:106%!important;height:22px!important;z-index:5!important;border:3px solid #171414!important;border-radius:50%!important;background:linear-gradient(180deg,#fff 0%,#dedbd7 45%,#fff 72%)!important;box-shadow:inset 0 -2px 2px rgba(0,0,0,.16),0 2px 0 #171414!important}
-.chart-straw,.white-cup .straw{position:absolute!important;top:-51px!important;right:33%!important;width:14px!important;height:89px!important;z-index:1!important;border:3px solid #171414!important;border-radius:3px!important;transform:rotate(12deg)!important;background:linear-gradient(90deg,rgba(0,0,0,.17),transparent 40%,rgba(255,255,255,.5)),repeating-linear-gradient(135deg,#fff 0 8px,#171414 8px 11px)!important;box-shadow:1px 2px 1px rgba(0,0,0,.15)!important}
-.chart-cup .chart-lid{display:none!important}
-.chart-cup .chart-straw{z-index:1!important}
-.chart-cup::after{z-index:5!important}
-.cup-wrapper{height:210px!important;overflow:visible!important}
-.white-cup{width:110px!important;height:152px!important}
-.white-cup.small{width:95px!important;height:132px!important}
-.white-cup.medium{width:108px!important;height:152px!important}
-.white-cup.large{width:122px!important;height:172px!important}
-.white-cup .cup-logo{position:absolute!important;top:52%!important;left:50%!important;transform:translate(-50%,-50%)!important;z-index:6!important;color:#111!important;background:rgba(255,253,248,.82)!important;font-family:Sniglet,cursive!important;font-weight:400!important}
-@media(max-width:760px){.chart-cup{transform:rotate(-.7deg)!important}.size-chart-card{min-height:350px!important}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:760px){.size-chart-card{min-height:350px!important}}
+
+/* SVG CUP ART — styling is layout only; cup form is vector paths */
+.smoothie-cup-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 3px 1px rgba(20,15,20,.12))}
+.chart-cup{width:132px;height:190px;margin:1.8rem auto 1rem;position:relative}
+.size-medium .chart-cup{width:142px;height:200px;margin-top:1.5rem}
+.size-large .chart-cup{width:152px;height:216px;margin-top:1.2rem}
+.chart-cup .cup-art-label text{font-size:15px}
+.chart-cup .cup-art-straw{transform:translate(0,3px)}
+.cup-wrapper{height:245px;overflow:visible;display:flex;align-items:center;justify-content:center}
+.white-cup{width:170px;height:230px;position:relative;display:block;overflow:visible}
+.white-cup.small{width:150px;height:215px}
+.white-cup.medium{width:165px;height:232px}
+.white-cup.large{width:180px;height:252px}
+.white-cup .smoothie-cup-art{width:100%;height:100%}
+.visualizer-container{min-height:300px;display:flex;align-items:center;justify-content:center}
+@media(max-width:760px){.size-chart-grid{gap:1.25rem}.chart-cup{width:126px;height:182px}.size-medium .chart-cup{width:136px;height:190px}.size-large .chart-cup{width:146px;height:206px}.cup-wrapper{height:245px}}
 </style>
 </head>
 <body>
@@ -869,19 +884,74 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
     <div class="size-chart-grid">
       <article class="size-chart-card size-small">
         <div class="chart-splash pink-splash"></div>
-        <div class="chart-cup" aria-hidden="true"><div class="chart-drink"></div><div class="chart-straw"></div><div class="chart-lid"></div></div>
+        <svg class="smoothie-cup-art chart-small" viewBox="0 0 220 300" role="img" aria-label="Illustrated smoothie cup" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <clipPath id="cupClip-chart-small"><path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z"/></clipPath>
+ <linearGradient id="cupBody-chart-small" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d6d2cb"/><stop offset=".16" stop-color="#fffdf8"/><stop offset=".45" stop-color="#fff"/><stop offset=".76" stop-color="#eee9e1"/><stop offset="1" stop-color="#c8c2b9"/></linearGradient>
+ <linearGradient id="cupLiquid-chart-small" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0cb"/><stop offset="1" stop-color="#f15d92"/></linearGradient>
+</defs>
+<ellipse cx="112" cy="282" rx="65" ry="10" fill="#171414" opacity=".14"/>
+<g class="cup-art-straw"><path d="M139 38 L157 7 Q162 1 170 6 L177 11 L153 48" fill="#f8f4eb" stroke="#171414" stroke-width="5" stroke-linejoin="round"/><path d="M160 11 L167 15 M155 19 L162 23 M150 27 L157 31 M145 35 L152 39" stroke="#171414" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="url(#cupBody-chart-small)" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g clip-path="url(#cupClip-chart-small)">
+ <path class="cup-art-liquid" id="fill-chart-small" d="M58 91 Q83 86 105 92 T165 89 L149 264 Q147 275 132 277 L88 277 Q76 275 74 263 Z" fill="url(#cupLiquid-chart-small)"/>
+ <path d="M69 105 Q75 102 79 108 L91 263 Q92 270 85 270 L81 264 Z" fill="#fff" opacity=".26"/>
+ <path d="M147 102 Q155 99 158 105 L145 265 Q143 273 136 273 L139 261 Z" fill="#171414" opacity=".1"/>
+</g>
+<path d="M53 63 Q65 74 73 79 L83 257" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="none" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g class="cup-art-rim"><ellipse cx="110" cy="54" rx="68" ry="14" fill="#eee9e1" stroke="#171414" stroke-width="5"/><ellipse cx="110" cy="54" rx="55" ry="7.5" fill="#fff" stroke="#171414" stroke-width="3.5"/><path d="M49 54 Q109 67 171 54" fill="none" stroke="#a9a39b" stroke-width="2.5"/></g>
+<g class="cup-art-label"><path d="M74 147 Q111 139 146 147 L142 185 Q111 192 78 185 Z" fill="#fffdf8" stroke="#171414" stroke-width="3"/><text x="110" y="169" text-anchor="middle" font-family="Sniglet, cursive" font-size="17" fill="#171414">Overturned</text></g>
+</svg><div class="chart-straw"></div><div class="chart-lid"></div></div>
         <div class="chart-label"><span>Small</span><small>(350ml)</small></div>
         <div class="chart-price">£2.49</div>
       </article>
       <article class="size-chart-card size-medium">
         <div class="chart-splash yellow-splash"></div>
-        <div class="chart-cup" aria-hidden="true"><div class="chart-drink"></div><div class="chart-straw"></div><div class="chart-lid"></div></div>
+        <svg class="smoothie-cup-art chart-medium" viewBox="0 0 220 300" role="img" aria-label="Illustrated smoothie cup" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <clipPath id="cupClip-chart-medium"><path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z"/></clipPath>
+ <linearGradient id="cupBody-chart-medium" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d6d2cb"/><stop offset=".16" stop-color="#fffdf8"/><stop offset=".45" stop-color="#fff"/><stop offset=".76" stop-color="#eee9e1"/><stop offset="1" stop-color="#c8c2b9"/></linearGradient>
+ <linearGradient id="cupLiquid-chart-medium" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0cb"/><stop offset="1" stop-color="#f15d92"/></linearGradient>
+</defs>
+<ellipse cx="112" cy="282" rx="65" ry="10" fill="#171414" opacity=".14"/>
+<g class="cup-art-straw"><path d="M139 38 L157 7 Q162 1 170 6 L177 11 L153 48" fill="#f8f4eb" stroke="#171414" stroke-width="5" stroke-linejoin="round"/><path d="M160 11 L167 15 M155 19 L162 23 M150 27 L157 31 M145 35 L152 39" stroke="#171414" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="url(#cupBody-chart-medium)" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g clip-path="url(#cupClip-chart-medium)">
+ <path class="cup-art-liquid" id="fill-chart-medium" d="M58 91 Q83 86 105 92 T165 89 L149 264 Q147 275 132 277 L88 277 Q76 275 74 263 Z" fill="url(#cupLiquid-chart-medium)"/>
+ <path d="M69 105 Q75 102 79 108 L91 263 Q92 270 85 270 L81 264 Z" fill="#fff" opacity=".26"/>
+ <path d="M147 102 Q155 99 158 105 L145 265 Q143 273 136 273 L139 261 Z" fill="#171414" opacity=".1"/>
+</g>
+<path d="M53 63 Q65 74 73 79 L83 257" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="none" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g class="cup-art-rim"><ellipse cx="110" cy="54" rx="68" ry="14" fill="#eee9e1" stroke="#171414" stroke-width="5"/><ellipse cx="110" cy="54" rx="55" ry="7.5" fill="#fff" stroke="#171414" stroke-width="3.5"/><path d="M49 54 Q109 67 171 54" fill="none" stroke="#a9a39b" stroke-width="2.5"/></g>
+<g class="cup-art-label"><path d="M74 147 Q111 139 146 147 L142 185 Q111 192 78 185 Z" fill="#fffdf8" stroke="#171414" stroke-width="3"/><text x="110" y="169" text-anchor="middle" font-family="Sniglet, cursive" font-size="17" fill="#171414">Overturned</text></g>
+</svg><div class="chart-straw"></div><div class="chart-lid"></div></div>
         <div class="chart-label"><span>Medium</span><small>(500ml)</small></div>
         <div class="chart-price">£3.49</div>
       </article>
       <article class="size-chart-card size-large">
         <div class="chart-splash purple-splash"></div>
-        <div class="chart-cup" aria-hidden="true"><div class="chart-drink"></div><div class="chart-straw"></div><div class="chart-lid"></div></div>
+<svg class="smoothie-cup-art chart-large" viewBox="0 0 220 300" role="img" aria-label="Illustrated smoothie cup" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <clipPath id="cupClip-chart-large"><path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z"/></clipPath>
+ <linearGradient id="cupBody-chart-large" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d6d2cb"/><stop offset=".16" stop-color="#fffdf8"/><stop offset=".45" stop-color="#fff"/><stop offset=".76" stop-color="#eee9e1"/><stop offset="1" stop-color="#c8c2b9"/></linearGradient>
+ <linearGradient id="cupLiquid-chart-large" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0cb"/><stop offset="1" stop-color="#f15d92"/></linearGradient>
+</defs>
+<ellipse cx="112" cy="282" rx="65" ry="10" fill="#171414" opacity=".14"/>
+<g class="cup-art-straw"><path d="M139 38 L157 7 Q162 1 170 6 L177 11 L153 48" fill="#f8f4eb" stroke="#171414" stroke-width="5" stroke-linejoin="round"/><path d="M160 11 L167 15 M155 19 L162 23 M150 27 L157 31 M145 35 L152 39" stroke="#171414" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="url(#cupBody-chart-large)" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g clip-path="url(#cupClip-chart-large)">
+ <path class="cup-art-liquid" id="fill-chart-large" d="M58 91 Q83 86 105 92 T165 89 L149 264 Q147 275 132 277 L88 277 Q76 275 74 263 Z" fill="url(#cupLiquid-chart-large)"/>
+ <path d="M69 105 Q75 102 79 108 L91 263 Q92 270 85 270 L81 264 Z" fill="#fff" opacity=".26"/>
+ <path d="M147 102 Q155 99 158 105 L145 265 Q143 273 136 273 L139 261 Z" fill="#171414" opacity=".1"/>
+</g>
+<path d="M53 63 Q65 74 73 79 L83 257" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="none" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g class="cup-art-rim"><ellipse cx="110" cy="54" rx="68" ry="14" fill="#eee9e1" stroke="#171414" stroke-width="5"/><ellipse cx="110" cy="54" rx="55" ry="7.5" fill="#fff" stroke="#171414" stroke-width="3.5"/><path d="M49 54 Q109 67 171 54" fill="none" stroke="#a9a39b" stroke-width="2.5"/></g>
+<g class="cup-art-label"><path d="M74 147 Q111 139 146 147 L142 185 Q111 192 78 185 Z" fill="#fffdf8" stroke="#171414" stroke-width="3"/><text x="110" y="169" text-anchor="middle" font-family="Sniglet, cursive" font-size="17" fill="#171414">Overturned</text></g>
+</svg>>
+</svg><div class="chart-straw"></div><div class="chart-lid"></div></div>
         <div class="chart-label"><span>Large</span><small>(700ml)</small></div>
         <div class="chart-price">£4.49</div>
       </article>
@@ -999,12 +1069,25 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
         
         <div class="visualizer-container">
           <div class="cup-wrapper">
-            <div id="cup" class="white-cup small">
-              <div class="straw"></div>
-              <div class="cup-lid"></div>
-              <div id="cup-fill" class="cup-fill"></div>
-              <div class="cup-logo">Overturned</div>
-            </div>
+            <div id="cup" class="white-cup small"><svg class="smoothie-cup-art builder" viewBox="0 0 220 300" role="img" aria-label="Illustrated smoothie cup" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <clipPath id="cupClip-builder"><path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z"/></clipPath>
+ <linearGradient id="cupBody-builder" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d6d2cb"/><stop offset=".16" stop-color="#fffdf8"/><stop offset=".45" stop-color="#fff"/><stop offset=".76" stop-color="#eee9e1"/><stop offset="1" stop-color="#c8c2b9"/></linearGradient>
+ <linearGradient id="cupLiquid-builder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0cb"/><stop offset="1" stop-color="#f15d92"/></linearGradient>
+</defs>
+<ellipse cx="112" cy="282" rx="65" ry="10" fill="#171414" opacity=".14"/>
+<g class="cup-art-straw"><path d="M139 38 L157 7 Q162 1 170 6 L177 11 L153 48" fill="#f8f4eb" stroke="#171414" stroke-width="5" stroke-linejoin="round"/><path d="M160 11 L167 15 M155 19 L162 23 M150 27 L157 31 M145 35 L152 39" stroke="#171414" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="url(#cupBody-builder)" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g clip-path="url(#cupClip-builder)">
+ <path class="cup-art-liquid" id="cup-fill" d="M58 91 Q83 86 105 92 T165 89 L149 264 Q147 275 132 277 L88 277 Q76 275 74 263 Z" fill="#f15d92"/>
+ <path d="M69 105 Q75 102 79 108 L91 263 Q92 270 85 270 L81 264 Z" fill="#fff" opacity=".26"/>
+ <path d="M147 102 Q155 99 158 105 L145 265 Q143 273 136 273 L139 261 Z" fill="#171414" opacity=".1"/>
+</g>
+<path d="M53 63 Q65 74 73 79 L83 257" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="none" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
+<g class="cup-art-rim"><ellipse cx="110" cy="54" rx="68" ry="14" fill="#eee9e1" stroke="#171414" stroke-width="5"/><ellipse cx="110" cy="54" rx="55" ry="7.5" fill="#fff" stroke="#171414" stroke-width="3.5"/><path d="M49 54 Q109 67 171 54" fill="none" stroke="#a9a39b" stroke-width="2.5"/></g>
+<g class="cup-art-label"><path d="M74 147 Q111 139 146 147 L142 185 Q111 192 78 185 Z" fill="#fffdf8" stroke="#171414" stroke-width="3"/><text x="110" y="169" text-anchor="middle" font-family="Sniglet, cursive" font-size="17" fill="#171414">Overturned</text></g>
+</svg></div>
           </div>
         </div>
 
@@ -1136,9 +1219,9 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
       const coloredFruits = activeIngredients.filter(i => i.color);
       const fill = document.getElementById('cup-fill');
       if (coloredFruits.length > 0) {
-        fill.style.backgroundColor = coloredFruits[coloredFruits.length - 1].color;
+        fill.setAttribute('fill', coloredFruits[coloredFruits.length - 1].color);
       } else {
-        fill.style.backgroundColor = '#ff6599';
+        fill.setAttribute('fill', '#f15d92');
       }
 
       updateTotal();
