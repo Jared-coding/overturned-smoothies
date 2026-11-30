@@ -586,6 +586,122 @@
     footer { border-top: 2px solid rgba(255,143,179,.5); }
     @media (max-width: 700px) { .menu-card:nth-child(odd), .menu-card:nth-child(even), .addon-card:nth-child(odd), .addon-card:nth-child(even), .allergy-card:nth-child(odd), .allergy-card:nth-child(even) { transform: rotate(0deg); } }
 
+  /* ===== Overturned hand-drawn look: size chart is the style reference =====
+   Sniglet Regular 400; paper-white canvas; marker outlines; purple/pink/yellow scribbles. */
+:root {
+  --cream: #fffdf9;
+  --text-main: #111111;
+  --text-muted: #29242d;
+  --pink-bg: #ec5d91;
+  --pink-dark: #c83c76;
+  --pink-light: #ff8bb5;
+  --purple-ink: #963ed0;
+  --marker-yellow: #ffd34f;
+}
+body {
+  font-family: 'Mali', cursive !important;
+  background-color: #fffdf9;
+  background-image: radial-gradient(rgba(30,20,20,.035) .7px, transparent .8px);
+  background-size: 9px 9px;
+  color: #111;
+}
+h1,h2,h3,h4,.logo-text,.btn-action,.nav-links a,.nav-icon-btn,.size-title,.size-price,.smoothie-tag,.step-num,.chart-label,.chart-price {
+  font-family: 'Sniglet', cursive !important;
+  font-weight: 400 !important;
+}
+header { position: relative; padding: 1.1rem 2rem; background:#fffdf9; border-bottom: 3px solid #111; }
+header::after { content:""; position:absolute; bottom:-7px; left:1%; width:98%; height:9px; background:var(--purple-ink); border-radius:55% 40% 60% 35%; transform:rotate(-.4deg); }
+.navbar { flex-wrap:wrap; gap:1rem; }
+.logo-text { color:#111 !important; text-transform:none; }
+.logo-text span { color:var(--purple-ink) !important; }
+.nav-links a { color:#111 !important; font-size:1.05rem; }
+.nav-icon-btn { border:2.5px solid #111; box-shadow:3px 3px 0 var(--purple-ink); border-radius:13px 17px 12px 15px; }
+.hero { min-height: auto; background:#fffdf9 !important; color:#111; padding:4.2rem 2.4rem 3.8rem; border-radius:0 !important; border-bottom:3px solid #111; overflow:visible; }
+.hero-content h1 { color:#111 !important; text-shadow:none; font-weight:400 !important; letter-spacing:0; }
+.hero-content p { color:#29242d !important; font-weight:500; }
+.hero-bowl { background:#fff !important; border:3px solid #111; box-shadow:6px 7px 0 rgba(0,0,0,.15); }
+.thumb-pill { border:2.5px solid #111; box-shadow:3px 4px 0 rgba(0,0,0,.15); }
+.section-container { padding:3.8rem 2rem; }
+.section-head { font-size:clamp(2rem,4vw,2.8rem); letter-spacing:0; font-weight:400 !important; }
+.section-head::after { background:var(--purple-ink) !important; height:5px; width:105px; border-radius:52% 30% 60% 35%; transform:rotate(-1.8deg); }
+.section-sub { font-weight:500; color:#28232c; }
+.menu-grid { gap:1.8rem; }
+.menu-card,.panel-card,.addon-card,.allergy-card,.contact-box,.rule-banner {
+  border:2.5px solid #111 !important; box-shadow:4px 5px 0 rgba(0,0,0,.14) !important;
+  border-radius:24px 28px 22px 26px !important; background:#fffdf9 !important;
+}
+.menu-card:nth-child(odd),.addon-card:nth-child(odd),.allergy-card:nth-child(odd) { transform:rotate(-.35deg); }
+.menu-card:nth-child(even),.addon-card:nth-child(even),.allergy-card:nth-child(even) { transform:rotate(.35deg); }
+.menu-card:hover { transform:translateY(-4px) rotate(0deg) !important; box-shadow:5px 6px 0 rgba(0,0,0,.17) !important; border-color:#111 !important; }
+.menu-card-img,.visualizer-container { border:2.5px solid #111 !important; border-radius:17px 22px 16px 20px !important; }
+.bg-strawberry { background:#fff0f3 !important; }
+.bg-tropical { background:#fff6dc !important; }
+.bg-berry { background:#f4eaff !important; }
+.bg-lab { background:#fff !important; color:#111 !important; }
+.menu-card h3,.panel-card h3,.addon-card h3,.allergy-card h3 { color:#111 !important; font-weight:400 !important; }
+.menu-ingredients { color:#8d3bbf !important; font-weight:500; }
+.menu-desc { color:#27222b !important; font-weight:500; }
+.smoothie-tag { border:2px solid #111; border-radius:9px 13px 10px 12px; background:#ffb4cb !important; color:#111 !important; transform:rotate(-1deg); }
+.btn-action { background:#ff8bb5 !important; color:#111 !important; border:2.5px solid #111 !important; border-radius:13px 18px 12px 16px !important; box-shadow:3px 4px 0 #111 !important; font-weight:400 !important; }
+.btn-action:hover { background:#ffd34f !important; color:#111 !important; transform:translateY(-2px) rotate(-.4deg); }
+.size-btn,.ing-btn { border:2.5px solid #111 !important; border-radius:13px 17px 12px 15px !important; box-shadow:3px 4px 0 #111 !important; background:#fffdf9 !important; }
+.size-btn.active,.ing-btn.selected { background:#ffdeed !important; outline:2px dashed #963ed0; outline-offset:3px; }
+.size-title,.size-price { font-weight:400 !important; color:#111 !important; }
+.visualizer-container { background:#fffdf9 !important; border-style:dashed !important; min-height:300px; }
+.cup-wrapper { height:210px; overflow:visible; }
+.white-cup { border:3px solid #111 !important; border-top:none; border-radius:5px 7px 28px 31px !important; box-shadow:4px 4px 0 rgba(0,0,0,.13) !important; }
+.cup-lid { border:3px solid #111 !important; border-radius:8px 9px 3px 3px !important; }
+.straw { top:auto !important; bottom:var(--cup-straw-bottom,120px) !important; right:calc(50% - 12px) !important; border:2px solid #111; background:repeating-linear-gradient(45deg,#fff 0 5px,#ff8bb5 5px 10px) !important; width:12px !important; height:74px !important; transform:rotate(12deg); }
+.white-cup.small { --cup-straw-bottom:120px; }
+.white-cup.medium { --cup-straw-bottom:145px; }
+.white-cup.large { --cup-straw-bottom:170px; }
+.cup-fill { border:1.5px solid #111; }
+.cup-logo { border:1.5px solid #111; border-radius:5px 7px 4px 6px; font-weight:400 !important; }
+.price-summary { border-top:2px dashed #111 !important; }
+.total-price { font-family:'Sniglet',cursive !important; font-weight:400 !important; color:#111 !important; }
+.addon-card:nth-child(1) { background:#fff6dc !important; }
+.addon-card:nth-child(2) { background:#f4eaff !important; }
+.addon-card:nth-child(3) { background:#fff0f3 !important; }
+.allergy-card { background:#fffdf9 !important; }
+.step-num { border:2px solid #111; background:#ffdeed !important; color:#111 !important; }
+.rule-banner { background:#fff6dc !important; color:#111 !important; }
+.rule-banner h3,.rule-banner p { color:#111 !important; font-weight:400 !important; }
+.contact-box { background:#fffdf9 !important; color:#111 !important; }
+.contact-box h2,.contact-box p { color:#111 !important; }
+.input-field { background:#fff !important; color:#111 !important; border:2.5px solid #111 !important; border-radius:13px 17px 12px 15px !important; }
+footer { background:#fffdf9 !important; color:#111 !important; border-top:3px solid #111; font-weight:400; }
+.rule-banner,.contact-box { box-shadow:4px 5px 0 rgba(0,0,0,.14) !important; }
+@media(max-width:700px) {
+ header { padding:1rem; }
+ .nav-links { gap:.8rem 1rem; flex-wrap:wrap; justify-content:center; }
+ .hero { padding:3rem 1.25rem; }
+ .hero-container { gap:2rem; }
+ .section-container { padding:3rem 1rem; }
+ .menu-card:nth-child(odd),.menu-card:nth-child(even),.addon-card:nth-child(odd),.addon-card:nth-child(even),.allergy-card:nth-child(odd),.allergy-card:nth-child(even) { transform:rotate(0); }
+}
+/* Hand-painted size chart cards (visual reference unchanged conceptually) */
+.size-chart-section { padding-top:3.5rem; }
+.size-chart-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; max-width:1100px; margin:0 auto; }
+.size-chart-card { position:relative; min-height:370px; padding:1.25rem 1rem 1.5rem; text-align:center; overflow:hidden; border:3px solid #111; border-radius:29px 38px 25px 33px; background:#fffdf9; box-shadow:4px 5px 0 #111; }
+.size-chart-card:nth-child(2) { transform:rotate(.45deg); border-radius:35px 25px 32px 27px; }
+.size-chart-card:nth-child(3) { transform:rotate(-.4deg); border-radius:25px 34px 30px 26px; }
+.chart-splash { height:52px; position:absolute; width:82%; top:55%; left:9%; z-index:0; border-radius:40% 20% 50% 35%; filter:saturate(.95); }
+.pink-splash { background:#ff8bb5; transform:rotate(-2deg); }
+.yellow-splash { background:#ffd34f; transform:rotate(1.5deg); }
+.purple-splash { background:#b77ae5; transform:rotate(-1deg); }
+.chart-cup { position:relative; z-index:1; margin:2.3rem auto 1rem; width:96px; height:145px; border:4px solid #111; border-top:none; border-radius:8px 9px 31px 32px; background:rgba(255,255,255,.45); overflow:hidden; transform:rotate(-1deg); }
+.size-medium .chart-cup { height:160px; width:106px; margin-top:1.5rem; }
+.size-large .chart-cup { height:178px; width:118px; margin-top:1rem; }
+.chart-drink { position:absolute; bottom:0; left:0; width:100%; height:80%; background:#ff6599; opacity:.9; border-radius:0 0 26px 26px; }
+.size-medium .chart-drink { background:#ffb833; }
+.size-large .chart-drink { background:#a750d5; }
+.chart-straw { position:absolute; top:-27px; right:22px; height:76px; width:11px; background:repeating-linear-gradient(45deg,#fff 0 5px,#111 5px 8px); border:2px solid #111; border-radius:3px; transform:rotate(12deg); z-index:2; }
+.chart-lid { position:absolute; top:-4px; left:-5px; width:calc(100% + 10px); height:14px; border:4px solid #111; border-radius:8px 9px 4px 4px; background:#fff; }
+.chart-label { position:relative; z-index:1; display:flex; flex-direction:column; margin-top:.1rem; font-size:1.85rem; line-height:1.05; color:#111; }
+.chart-label small { font-size:1.15rem; }
+.chart-price { position:relative; z-index:1; margin-top:1.2rem; font-size:2.6rem; color:#111; letter-spacing:.5px; }
+@media(max-width:760px) { .size-chart-grid { grid-template-columns:1fr; max-width:330px; gap:1.5rem; } .size-chart-card { min-height:330px; } .size-chart-card:nth-child(2),.size-chart-card:nth-child(3) { transform:none; } }
+
   </style>
 </head>
 <body>
@@ -596,7 +712,7 @@
       <a href="#home" class="logo-text">smothie<span>s</span></a>
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
-        <li><a href="#menu">Specialities</a></li>
+        <li><a href="#sizes">Sizes & Prices</a></li>\n        <li><a href="#menu">Specialities</a></li>
         <li><a href="#builder">Custom Studio</a></li>
         <li><a href="#allergy">Safety</a></li>
         <li><a href="https://lab.overturnedsmoothies.co.uk" target="_blank" style="color: #fff;">Flavor Lab 🧪</a></li>
@@ -627,6 +743,32 @@
       <div class="hero-display">
         <div class="hero-bowl" id="heroBowl">🍓</div>
       </div>
+    </div>
+  </section>
+
+  <!-- HAND-DRAWN SIZE & PRICE GUIDE -->
+  <section id="sizes" class="section-container size-chart-section">
+    <h2 class="section-head">Pick Your Cup!</h2>
+    <p class="section-sub">Three sizes. Three prices. No surprises.</p>
+    <div class="size-chart-grid">
+      <article class="size-chart-card size-small">
+        <div class="chart-splash pink-splash"></div>
+        <div class="chart-cup" aria-hidden="true"><div class="chart-drink"></div><div class="chart-straw"></div><div class="chart-lid"></div></div>
+        <div class="chart-label"><span>Small</span><small>(350ml)</small></div>
+        <div class="chart-price">£2.49</div>
+      </article>
+      <article class="size-chart-card size-medium">
+        <div class="chart-splash yellow-splash"></div>
+        <div class="chart-cup" aria-hidden="true"><div class="chart-drink"></div><div class="chart-straw"></div><div class="chart-lid"></div></div>
+        <div class="chart-label"><span>Medium</span><small>(500ml)</small></div>
+        <div class="chart-price">£3.49</div>
+      </article>
+      <article class="size-chart-card size-large">
+        <div class="chart-splash purple-splash"></div>
+        <div class="chart-cup" aria-hidden="true"><div class="chart-drink"></div><div class="chart-straw"></div><div class="chart-lid"></div></div>
+        <div class="chart-label"><span>Large</span><small>(700ml)</small></div>
+        <div class="chart-price">£4.49</div>
+      </article>
     </div>
   </section>
 
