@@ -756,6 +756,12 @@ footer { background:#fffdf9 !important; color:#111 !important; border-top:3px so
 #cup .straw{position:absolute!important;top:-60px!important;right:31%!important;width:14px!important;height:86px!important;z-index:6!important;border:3px solid #111!important;border-radius:3px!important;background:repeating-linear-gradient(135deg,#fff 0 8px,#111 8px 11px)!important;transform:rotate(12deg)!important;}
 #cup .cup-logo{z-index:8!important;position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;color:#111!important;background:rgba(255,255,255,.85)!important;}
 
+/* Requested cup details: sizing-chart straw goes behind rim; custom studio top circle removed */
+.chart-cup .chart-straw { z-index:3 !important; }
+.chart-cup .chart-lid { z-index:5 !important; position:absolute !important; }
+#cup.white-cup::after { content:none !important; display:none !important; }
+#cup .cup-lid { display:none !important; }
+
 </style>
 </head>
 <body>
