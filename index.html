@@ -741,7 +741,22 @@ footer { background:#fffdf9 !important; color:#111 !important; border-top:3px so
 #cup .straw { top:-58px !important; right:31% !important; height:85px !important; width:14px !important; z-index:4 !important; border:3px solid #111 !important; border-radius:3px !important; background:repeating-linear-gradient(135deg,#fff 0 8px,#111 8px 11px) !important; transform:rotate(12deg) !important; }
 #cup .cup-logo { position:relative !important; z-index:7 !important; font-family:'Sniglet',cursive !important; font-weight:400 !important; color:#111 !important; }
 
-  </style>
+  /* CUP REDRAW: final override — actual layered silhouette, inner fill, rim and straw */
+.chart-cup{position:relative!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;isolation:isolate!important;}
+.chart-cup::before{content:""!important;position:absolute!important;left:7%!important;right:7%!important;top:14px!important;bottom:0!important;z-index:1!important;background:#111!important;border:0!important;border-radius:0!important;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)!important;transform:rotate(-.4deg)!important;}
+.chart-cup::after{content:""!important;position:absolute!important;left:-2%!important;right:-2%!important;top:0!important;height:23px!important;z-index:5!important;border:4px solid #111!important;border-radius:50%!important;background:linear-gradient(#fff 0 18%,#dedede 22% 60%,#fff 63%)!important;}
+.chart-drink{position:absolute!important;left:12%!important;width:76%!important;bottom:4%!important;height:77%!important;z-index:2!important;border:0!important;border-radius:0!important;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)!important;background-color:#ff6599!important;background-image:radial-gradient(rgba(255,255,255,.38) 1px,transparent 1.6px),radial-gradient(rgba(0,0,0,.1) 1px,transparent 1.6px)!important;background-size:10px 11px,17px 15px!important;}
+.size-medium .chart-drink{background-color:#ffd34f!important}.size-large .chart-drink{background-color:#b77ae5!important}
+.chart-straw{position:absolute!important;top:-50px!important;right:34%!important;width:14px!important;height:90px!important;z-index:6!important;border:3px solid #111!important;border-radius:3px!important;background:repeating-linear-gradient(135deg,#fff 0 8px,#111 8px 11px)!important;transform:rotate(12deg)!important;}
+#cup.white-cup{position:relative!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;isolation:isolate!important;}
+#cup.white-cup::before{content:""!important;position:absolute!important;left:6%!important;right:6%!important;top:10px!important;bottom:0!important;z-index:1!important;background:#111!important;border:0!important;border-radius:0!important;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)!important;}
+#cup.white-cup::after{content:""!important;position:absolute!important;left:-4%!important;right:-4%!important;top:0!important;height:20px!important;z-index:5!important;border:3px solid #111!important;border-radius:50%!important;background:linear-gradient(#fff 0 18%,#dedede 22% 60%,#fff 63%)!important;}
+#cup #cup-fill{position:absolute!important;left:11%!important;right:11%!important;width:78%!important;bottom:3%!important;height:85%!important;z-index:2!important;border:0!important;border-radius:0!important;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)!important;background-color:#ff6599!important;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.6px),radial-gradient(rgba(0,0,0,.1) 1px,transparent 1.6px)!important;background-size:10px 11px,17px 15px!important;}
+#cup .cup-lid{position:absolute!important;top:0!important;left:-4%!important;width:108%!important;height:19px!important;z-index:7!important;border:3px solid #111!important;border-radius:50%!important;background:#fff!important;}
+#cup .straw{position:absolute!important;top:-60px!important;right:31%!important;width:14px!important;height:86px!important;z-index:6!important;border:3px solid #111!important;border-radius:3px!important;background:repeating-linear-gradient(135deg,#fff 0 8px,#111 8px 11px)!important;transform:rotate(12deg)!important;}
+#cup .cup-logo{z-index:8!important;position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;color:#111!important;background:rgba(255,255,255,.85)!important;}
+
+</style>
 </head>
 <body>
 
