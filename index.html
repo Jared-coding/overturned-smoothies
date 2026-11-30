@@ -829,6 +829,43 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
 @media(max-width:760px){.menu-grid{grid-template-columns:1fr!important;gap:1.5rem!important}.menu-card{grid-template-columns:65px 1fr!important;padding:1rem .4rem 1.25rem!important}.menu-card-img{width:60px!important;height:60px!important;font-size:2.2rem!important}.menu-card h3{font-size:1.35rem!important}}
 @media(prefers-reduced-motion:reduce){.chart-price{animation:none!important}}
 
+
+/* Cup illustration rebuild v2 — dimensional ink, straw behind lid */
+:root { --ink:#171414; --paper:#fffdf8; --purple:#963bd1; --yellow:#f4c936; }
+.chart-cup{width:112px!important;height:156px!important;margin:2rem auto 1rem!important;position:relative!important;overflow:visible!important;isolation:isolate!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.size-medium .chart-cup{width:120px!important;height:166px!important;margin-top:1.7rem!important}
+.size-large .chart-cup{width:128px!important;height:180px!important;margin-top:1.4rem!important}
+.chart-cup::before{content:""!important;position:absolute!important;left:8%!important;right:8%!important;top:13px!important;bottom:0!important;z-index:2!important;border:4px solid #111!important;border-top:0!important;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 20%,rgba(255,255,255,.2) 53%,rgba(0,0,0,.14)),rgba(255,255,255,.08)!important;clip-path:polygon(0 0,100% 0,83% 100%,17% 100%)!important;border-radius:0 0 8px 8px!important}
+.chart-cup::after{content:""!important;position:absolute!important;left:0!important;right:0!important;top:3px!important;height:25px!important;z-index:5!important;border:4px solid #111!important;border-radius:50%!important;background:linear-gradient(180deg,#fff 0 22%,#d8d8d8 45%,#fff 70%)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)!important}
+.chart-drink{z-index:3!important;left:12%!important;width:76%!important;bottom:5%!important;height:78%!important;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)!important;border-radius:0!important;background-color:#f26998!important;background-image:radial-gradient(rgba(255,255,255,.65) 1px,transparent 1.8px),radial-gradient(rgba(0,0,0,.15) .8px,transparent 1.7px),linear-gradient(90deg,rgba(0,0,0,.16),transparent 22%,rgba(255,255,255,.22) 55%,rgba(0,0,0,.12))!important;background-size:9px 12px,15px 17px,100% 100%!important}
+.size-medium .chart-drink{background-color:#f4c936!important}.size-large .chart-drink{background-color:#963bd1!important}
+.chart-straw{z-index:1!important;top:-53px!important;right:33%!important;width:14px!important;height:91px!important;border:3px solid #111!important;border-radius:4px 3px 3px 3px!important;background:linear-gradient(90deg,rgba(0,0,0,.15),transparent 30%,rgba(255,255,255,.4) 55%),repeating-linear-gradient(135deg,#fff 0 8px,#171414 8px 11px)!important;transform:rotate(12deg)!important;box-shadow:1px 1px 0 rgba(0,0,0,.25)!important}
+.chart-label{font-family:Sniglet,cursive!important;font-weight:400!important}
+.chart-price{font-family:Sniglet,cursive!important;font-weight:400!important;text-shadow:.5px .6px 0 #111!important;animation:priceWiggle 3.3s ease-in-out infinite!important}
+.size-chart-card{overflow:visible!important;border-radius:31px 39px 26px 34px!important;box-shadow:4px 5px 0 #171414!important}
+.chart-splash{height:58px!important;border-radius:46% 25% 52% 35%!important;top:57%!important}
+.pink-splash{background:#f26998!important}.yellow-splash{background:#f4c936!important}.purple-splash{background:#963bd1!important}
+/* Custom studio cup: same tapered, dimensional illustration style */
+.white-cup{position:relative!important;overflow:visible!important;isolation:isolate!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+.white-cup::before{content:""!important;position:absolute!important;left:8%!important;right:8%!important;top:9px!important;bottom:0!important;z-index:3!important;border:3.5px solid #171414!important;border-top:0!important;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)!important;border-radius:0 0 7px 7px!important;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 23%,rgba(255,255,255,.28) 52%,rgba(0,0,0,.13))!important;pointer-events:none!important}
+.white-cup .straw{top:-54px!important;right:33%!important;width:13px!important;height:88px!important;z-index:1!important;border:3px solid #171414!important;border-radius:3px!important;transform:rotate(12deg)!important;background:linear-gradient(90deg,rgba(0,0,0,.15),transparent 45%,rgba(255,255,255,.3)),repeating-linear-gradient(135deg,#fff 0 8px,#171414 8px 11px)!important;box-shadow:1px 1px 0 rgba(0,0,0,.16)!important}
+.white-cup .cup-fill{left:12%!important;right:12%!important;width:76%!important;height:82%!important;bottom:4%!important;z-index:2!important;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)!important;border-radius:0!important;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.8px),radial-gradient(rgba(0,0,0,.12) .8px,transparent 1.8px),linear-gradient(90deg,rgba(0,0,0,.15),transparent 25%,rgba(255,255,255,.25) 56%,rgba(0,0,0,.12))!important;background-size:10px 12px,16px 18px,100% 100%!important}
+.white-cup .cup-lid{top:1px!important;left:-4%!important;width:108%!important;height:22px!important;z-index:5!important;border:4px solid #171414!important;border-radius:50%!important;background:linear-gradient(180deg,#fff 0 20%,#dcdcdc 45%,#fff 70%)!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)!important}
+.white-cup .cup-logo{top:52%!important;z-index:6!important;font-family:Sniglet,cursive!important;font-weight:400!important;background:rgba(255,253,248,.8)!important;border-radius:2px 4px 3px 3px!important}
+.white-cup.small{width:95px!important;height:132px!important}.white-cup.medium{width:108px!important;height:152px!important}.white-cup.large{width:122px!important;height:172px!important}
+.white-cup{transform:rotate(-1deg)!important;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.12))!important}
+.white-cup::after{content:none!important}
+/* loosen the whole page into a marker menu */
+.menu-card{border-bottom:3px solid #171414!important;position:relative!important}
+.menu-card h3{font-family:Sniglet,cursive!important;font-weight:400!important}
+.menu-card h3::after{height:4px!important;background:#f4c936!important;box-shadow:1px 1px 0 rgba(150,59,209,.15)!important}
+.menu-card::after{content:"✦" !important;color:#963bd1!important;font-size:1.25rem!important}
+.section-head{font-family:Sniglet,cursive!important;font-weight:400!important}
+.btn-action,.nav-icon-btn,.size-btn,.ing-btn,.panel-card,.addon-card,.allergy-card,.contact-box{border-color:#171414!important;box-shadow:3px 4px 0 rgba(23,20,20,.22)!important}
+.btn-action{background:#f0d7ff!important}
+.section-container::before,.section-container::after{color:#963bd1!important}
+@media(max-width:760px){.chart-cup{transform:rotate(-.7deg)!important}.size-chart-card{min-height:350px!important}}
+
 </style>
 </head>
 <body>
