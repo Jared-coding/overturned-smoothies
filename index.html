@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Overturned Smoothies | Pure Fruit, No Fillers</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400&family=Mali:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
     :root{
       --pink-bg: #ff6599;
@@ -963,6 +963,172 @@ footer{background:var(--ink)!important;color:#fff!important;border-top:var(--lin
   .menu-grid,.addons-grid{grid-template-columns:1fr}.size-btn{padding:12px 5px}
 }
 
+
+/* ===== OVERturned hand-drawn identity: match the supplied smoothie chart ===== */
+:root{
+  --ink:#090909;
+  --paper:#fffefa;
+  --pink:#ed4f91;
+  --pink-soft:#ffe0ed;
+  --yellow:#ffd51e;
+  --yellow-soft:#fff1a8;
+  --purple:#9411dc;
+  --purple-soft:#f0d5ff;
+  --display:'Chewy', cursive;
+  --hand:'Patrick Hand', cursive;
+}
+html,body{background:var(--paper)!important;color:var(--ink)!important}
+body{
+  font-family:var(--hand)!important;
+  font-size:19px;
+  line-height:1.42;
+  background-image:radial-gradient(rgba(0,0,0,.045) .65px,transparent .75px)!important;
+  background-size:11px 11px!important;
+}
+h1,h2,h3,h4,.logo-text,.nav-links a,.nav-icon-btn,.btn-action,
+.section-head,.section-sub,.smoothie-tag,.size-title,.size-price,
+.step-num,.ingredient-label,.addon-price,.total-price{
+  font-family:var(--display)!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  color:var(--ink);
+}
+header{
+  position:relative!important;
+  background:var(--paper)!important;
+  border:0!important;
+  border-bottom:3px solid var(--ink)!important;
+  padding:1rem 2rem!important;
+}
+header::after{
+  content:""!important;display:block!important;position:absolute!important;
+  left:2%;right:2%;bottom:-7px;width:96%;height:8px;
+  background:var(--purple)!important;border:0!important;
+  border-radius:55% 35% 60% 40%!important;transform:rotate(-.35deg)!important;
+}
+.logo-text{color:var(--ink)!important;text-transform:none!important;font-size:2rem!important}
+.logo-text span{color:var(--purple)!important}
+.nav-links a{color:var(--ink)!important;font-size:1.15rem!important}
+.nav-icon-btn{
+  color:var(--ink)!important;background:var(--yellow)!important;
+  border:3px solid var(--ink)!important;border-radius:13px 17px 12px 15px!important;
+  box-shadow:3px 3px 0 var(--ink)!important;
+}
+.hero{
+  min-height:unset!important;background:var(--paper)!important;color:var(--ink)!important;
+  border:0!important;border-bottom:3px solid var(--ink)!important;
+  border-radius:0!important;padding:4rem 2.5rem 3.5rem!important;
+}
+.hero-content h1{
+  color:var(--ink)!important;font-family:var(--display)!important;
+  font-size:clamp(4rem,9vw,7.5rem)!important;line-height:.98!important;
+  text-shadow:2px 2px 0 var(--yellow)!important;
+}
+.hero-content p{color:var(--ink)!important;font-size:1.35rem!important;font-weight:400!important}
+.hero-bowl{
+  background:#fff!important;border:3px solid var(--ink)!important;
+  border-radius:48% 52% 46% 54%!important;
+  box-shadow:5px 6px 0 var(--ink)!important;
+}
+.thumb-pill{
+  border:3px solid var(--ink)!important;border-radius:45% 55% 50% 48%!important;
+  box-shadow:3px 4px 0 var(--ink)!important;
+}
+.section-container{position:relative}
+.section-head{
+  display:table!important;margin:0 auto .65rem!important;padding:.05rem .55rem .12rem!important;
+  font-size:clamp(2.2rem,5vw,3.3rem)!important;
+  background:linear-gradient(177deg,transparent 14%,var(--yellow) 15% 83%,transparent 84%)!important;
+  transform:rotate(-.7deg);
+}
+.section-head::after{display:none!important}
+.section-sub{font-size:1.3rem!important;color:var(--ink)!important;font-weight:400!important}
+.menu-grid,.addons-grid,.allergy-grid{gap:1.8rem!important}
+.menu-card,.panel-card,.addon-card,.allergy-card,.contact-box,.rule-banner{
+  background:#fff!important;color:var(--ink)!important;
+  border:3px solid var(--ink)!important;
+  border-radius:17px 22px 15px 20px!important;
+  box-shadow:4px 5px 0 var(--ink)!important;
+}
+.menu-card:nth-child(odd),.addon-card:nth-child(odd),.allergy-card:nth-child(odd){transform:rotate(-.35deg)}
+.menu-card:nth-child(even),.addon-card:nth-child(even),.allergy-card:nth-child(even){transform:rotate(.35deg)}
+.menu-card h3,.panel-card h3,.addon-card h3,.allergy-card h3{font-size:1.8rem!important;color:var(--ink)!important}
+.menu-card-img,.visualizer-container{
+  border:2.5px solid var(--ink)!important;
+  border-radius:14px 19px 13px 17px!important;
+  box-shadow:2px 3px 0 var(--ink)!important;
+}
+.bg-strawberry{background:var(--pink-soft)!important}
+.bg-tropical{background:var(--yellow-soft)!important}
+.bg-berry{background:var(--purple-soft)!important}
+.bg-lab{background:#fff!important;color:var(--ink)!important}
+.smoothie-tag{
+  color:var(--ink)!important;background:var(--pink-soft)!important;
+  border:2px solid var(--ink)!important;border-radius:8px 12px 9px 11px!important;
+  padding:.28rem .7rem!important;transform:rotate(-1deg);
+}
+.menu-ingredients{font-family:var(--hand)!important;color:var(--ink)!important;font-size:1.08rem!important}
+.menu-desc,.addon-card p,.allergy-card p{font-family:var(--hand)!important;color:#242024!important;font-size:1.15rem!important}
+.btn-action{
+  color:var(--ink)!important;background:var(--yellow)!important;
+  border:3px solid var(--ink)!important;border-radius:12px 17px 11px 15px!important;
+  box-shadow:3px 4px 0 var(--ink)!important;text-shadow:none!important;
+  font-size:1.25rem!important;
+}
+.btn-action:hover{background:var(--pink)!important;color:var(--ink)!important;transform:translateY(-2px) rotate(-.3deg)!important}
+.size-btn,.ing-btn{
+  color:var(--ink)!important;background:#fff!important;
+  border:2.5px solid var(--ink)!important;border-radius:12px 16px 11px 15px!important;
+  box-shadow:3px 3px 0 var(--ink)!important;font-family:var(--hand)!important;
+}
+.size-btn:nth-child(1){background:var(--pink-soft)!important}
+.size-btn:nth-child(2){background:var(--yellow-soft)!important}
+.size-btn:nth-child(3){background:var(--purple-soft)!important}
+.size-btn.active,.ing-btn.selected{outline:3px dashed var(--purple)!important;outline-offset:3px}
+.size-title,.size-price{color:var(--ink)!important;font-size:1.35rem!important}
+.size-volume{font-family:var(--hand)!important;color:var(--ink)!important;font-size:1rem!important}
+.ingredient-label{font-size:1.25rem!important}
+.ing-btn{font-size:1.05rem!important}
+.visualizer-container{background:#fff!important}
+.price-summary{border-top:2px dashed var(--ink)!important}
+.total-price{font-size:2.8rem!important}
+.addon-card:nth-child(1){background:var(--pink-soft)!important}
+.addon-card:nth-child(2){background:var(--yellow-soft)!important}
+.addon-card:nth-child(3){background:var(--purple-soft)!important}
+.addon-price{color:var(--ink)!important;font-size:1.15rem!important}
+.step-num{background:var(--yellow)!important;color:var(--ink)!important;border:2.5px solid var(--ink)!important;width:44px;height:44px}
+.rule-banner{background:var(--yellow)!important}
+.rule-banner h3,.rule-banner p{color:var(--ink)!important}
+.contact-box{background:var(--purple-soft)!important;color:var(--ink)!important}
+.contact-box h2,.contact-box p{color:var(--ink)!important}
+.input-field{
+  background:#fff!important;color:var(--ink)!important;
+  border:2.5px solid var(--ink)!important;border-radius:12px 16px 11px 15px!important;
+  font-family:var(--hand)!important;font-size:1.15rem!important;
+}
+.input-field:focus{outline:3px dashed var(--pink)!important;outline-offset:2px!important}
+footer{background:var(--ink)!important;color:#fff!important;border-top:3px solid var(--ink)!important}
+footer p{font-family:var(--hand)!important}
+.overturned-size-chart{background:var(--paper)!important}
+@media(max-width:850px){
+  header{padding:1rem!important}
+  .navbar{justify-content:center}
+  .nav-links{justify-content:center;flex-wrap:wrap;gap:.65rem 1rem}
+  .hero-container{grid-template-columns:1fr;text-align:center}
+  .hero-content p{margin-left:auto!important;margin-right:auto!important}
+  .hero-thumbs{justify-content:center}
+}
+@media(max-width:700px){
+  .menu-card:nth-child(odd),.menu-card:nth-child(even),.addon-card:nth-child(odd),.addon-card:nth-child(even),.allergy-card:nth-child(odd),.allergy-card:nth-child(even){transform:none}
+  .section-container{padding-left:1rem!important;padding-right:1rem!important}
+}
+@media(max-width:520px){
+  .nav-links a{font-size:1rem!important}
+  .hero{padding:3rem 1rem!important}
+  .hero-content h1{font-size:4rem!important}
+  .menu-grid,.addons-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -980,7 +1146,7 @@ footer{background:var(--ink)!important;color:#fff!important;border-top:var(--lin
       </ul>
       <div style="display: flex; gap: 1rem;">
         <a href="#builder" class="nav-icon-btn">🛒</a>
-        <a href="#contact" class="nav-icon-btn">♥</a>
+        <a href="#contact" class="nav-icon-btn">☆</a>
       </div>
     </nav>
   </header>
@@ -1196,28 +1362,27 @@ footer{background:var(--ink)!important;color:#fff!important;border-top:var(--lin
     </div>
   </section>
 
-  <!-- ALLERGY SAFETY SECTION -->
+  <!-- ALLERGEN INFORMATION SECTION -->
   <section id="allergy" class="section-container" style="padding-top: 0;">
-    <h2 class="section-head">Cross-Contamination Free Strategy</h2>
-    <p class="section-sub">How we keep customers with severe food allergies 100% safe.</p>
+    <h2 class="section-head">Allergen Information</h2>
+    <p class="section-sub">Please check with us before ordering if you have a food allergy or intolerance.</p>
 
     <div class="allergy-grid">
       <div class="allergy-card">
         <div class="step-num">1</div>
-        <h3>Fresh-to-Freeze Line</h3>
-        <p>We purchase fresh strawberries, bananas, mangoes, pineapples, and raspberries from quality produce aisles. They are washed, hand-chopped, and flash-frozen on flat trays before sorting into labeled containers.</p>
+        <h3>Ingredient Information</h3>
+        <p>Recipes and supplier ingredients can change. We will check the current ingredient information and tell you which regulated allergens are present in each smoothie.</p>
       </div>
-
       <div class="allergy-card">
         <div class="step-num">2</div>
-        <h3>Strict Sanitization</h3>
-        <p>Every blender, pitcher, and utensil is thoroughly washed and sanitized between every order to maintain absolute safety standards.</p>
+        <h3>Cross-Contact</h3>
+        <p>Ingredients may be handled or prepared using shared equipment or surfaces. We cannot describe a smoothie as allergen-free unless the relevant risks have been properly assessed and controlled.</p>
       </div>
     </div>
 
     <div class="rule-banner">
-      <h3>The Overturned Rule</h3>
-      <p>"Because nothing is mixed together in a factory bag, your ingredients NEVER touch other cross-contaminants. Our stand is 100% allergy safe!"</p>
+      <h3>Have a food allergy?</h3>
+      <p>Please speak to us before ordering. We will only confirm information we can verify. If we cannot confirm that a smoothie is suitable for you, we will tell you.</p>
     </div>
   </section>
 
