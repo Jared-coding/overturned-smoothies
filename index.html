@@ -1,1206 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Overturned Smoothies | Pure Fruit, No Fillers</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400&family=Mali:wght@500;600&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --pink-bg: #ff6599;
-      --pink-dark: #e0487a;
-      --pink-light: #ff8fb3;
-      --cream: #fff5f7;
-      --text-main: #2b1220;
-      --text-muted: #6e4a5c;
-      --card-bg: #ffffff;
-      --radius: 28px;
-    }
-
-    *{ box-sizing: border-box; margin: 0; padding: 0; }
-    html{ scroll-behavior: smooth; }
-    body{
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--cream);
-      color: var(--text-main);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* Navbar */
-    header{
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 1.5rem 3rem;
-    }
-    .navbar{
-      max-width: 1300px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo-text{
-      font-weight: 900;
-      font-size: 1.8rem;
-      letter-spacing: -1px;
-      color: #ffffff;
-      text-transform: lowercase;
-    }
-    .logo-text span{ color: #ffe3ec; }
-    
-    .nav-links{
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-      align-items: center;
-    }
-    .nav-links a{
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: opacity 0.2s;
-    }
-    .nav-links a:hover{ opacity: 0.8; }
-    .nav-icon-btn{
-      background: #ffffff;
-      color: var(--pink-dark);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      transition: transform 0.2s;
-    }
-    .nav-icon-btn:hover{ transform: scale(1.08); }
-
-    /* Hero Section (Vibrant Pink Organic Shape Inspired by Ref) */
-    .hero{
-      position: relative;
-      background: linear-gradient(135deg, var(--pink-bg) 0%, var(--pink-dark) 100%);
-      min-height: 90vh;
-      border-bottom-left-radius: 80px;
-      border-bottom-right-radius: 80px;
-      padding: 9rem 3rem 6rem;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-    }
-    .hero-container{
-      max-width: 1300px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 4rem;
-      align-items: center;
-      width: 100%;
-    }
-    .hero-content h1{
-      font-size: clamp(3rem, 6vw, 5rem);
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      margin-bottom: 1.5rem;
-    }
-    .hero-content p{
-      color: #ffe6ed;
-      font-size: 1.15rem;
-      max-width: 520px;
-      font-weight: 600;
-      margin-bottom: 2.5rem;
-    }
-
-    /* Thumbnail Selector Row (like reference) */
-    .hero-thumbs{
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-    }
-    .thumb-pill{
-      width: 65px;
-      height: 65px;
-      background: #ffffff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-      cursor: pointer;
-      border: 3px solid transparent;
-      transition: all 0.2s;
-    }
-    .thumb-pill:hover, .thumb-pill.active{
-      border-color: #fff;
-      transform: scale(1.1);
-    }
-
-    /* Hero Featured Display Bowl */
-    .hero-display{
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-    .hero-bowl{
-      width: 380px;
-      height: 380px;
-      background: #ffffff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
-      font-size: 9rem;
-      position: relative;
-      animation: floatBowl 5s ease-in-out infinite;
-    }
-    @keyframes floatBowl{
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    /* Sections Container */
-    .section-container{
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-    }
-    .section-head{
-      font-size: 2.8rem;
-      font-weight: 900;
-      color: var(--text-main);
-      text-align: center;
-      letter-spacing: -1px;
-      margin-bottom: 0.5rem;
-    }
-    .section-sub{
-      text-align: center;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 3.5rem;
-      font-size: 1.1rem;
-    }
-
-    /* Signature Menu Cards */
-    .menu-grid{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2.5rem;
-    }
-    .menu-card{
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      padding: 2.5rem 2rem;
-      box-shadow: 0 15px 35px rgba(255, 101, 153, 0.08);
-      border: 2px solid #ffe3ec;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .menu-card:hover{
-      transform: translateY(-8px);
-      box-shadow: 0 20px 45px rgba(255, 101, 153, 0.18);
-      border-color: var(--pink-bg);
-    }
-    .menu-card-img{
-      height: 150px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .bg-strawberry{ background: #fff0f3; }
-    .bg-tropical{ background: #fffaf0; }
-    .bg-berry{ background: #f3f0ff; }
-    .bg-lab{ background: #2b1220; color: #fff; }
-
-    .smoothie-tag{
-      font-size: 0.75rem;
-      font-weight: 900;
-      color: var(--pink-dark);
-      background: #ffe3ec;
-      padding: 0.35rem 0.9rem;
-      border-radius: 50px;
-      display: inline-block;
-      margin-bottom: 0.8rem;
-    }
-    .menu-card h3{ font-size: 1.4rem; font-weight: 900; margin-bottom: 0.4rem; color: var(--text-main); }
-    .menu-ingredients{ font-weight: 800; color: var(--pink-dark); font-size: 0.9rem; margin-bottom: 0.6rem; }
-    .menu-desc{ color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.8rem; font-weight: 600; }
-
-    .btn-action{
-      background: var(--pink-bg);
-      color: #fff;
-      padding: 0.9rem 1.8rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.95rem;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(255, 101, 153, 0.3);
-      transition: all 0.2s;
-      border: none;
-      cursor: pointer;
-      display: block;
-      width: 100%;
-    }
-    .btn-action:hover{ background: var(--pink-dark); transform: translateY(-2px); }
-
-    /* Custom Smoothie Studio & White Plastic Cup */
-    .builder-grid{
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-    @media (max-width: 900px){
-      .builder-grid{ grid-template-columns: 1fr; }
-    }
-    .panel-card{
-      background: #ffffff;
-      border-radius: var(--radius);
-      padding: 3rem;
-      box-shadow: 0 15px 35px rgba(255, 101, 153, 0.08);
-      border: 2px solid #ffe3ec;
-    }
-    .panel-card h3{ font-size: 1.3rem; font-weight: 900; margin-bottom: 1.2rem; color: var(--text-main); }
-
-    .size-options{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 2.2rem;
-    }
-    .size-btn{
-      background: #fff5f7;
-      border: 2px solid #ffe3ec;
-      border-radius: 18px;
-      padding: 16px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .size-btn:hover{ background: #ffe3ec; }
-    .size-btn.active{
-      border-color: var(--pink-bg);
-      background: #ffe3ec;
-    }
-    .size-title{ font-weight: 900; font-size: 1.05rem; display: block; color: var(--text-main); }
-    .size-volume{ font-size: 0.75rem; color: var(--text-muted); display: block; margin: 3px 0; font-weight: 700; }
-    .size-price{ font-weight: 900; color: var(--pink-dark); font-size: 1.15rem; display: block; }
-
-    .ingredient-group{ margin-bottom: 1.8rem; }
-    .ingredient-label{ font-weight: 900; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.8rem; display: block; letter-spacing: 1px; }
-    .ingredients-grid{
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 12px;
-    }
-    .ing-btn{
-      background: #ffffff;
-      border: 2px solid #ffe3ec;
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text-main);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.2s;
-    }
-    .ing-btn:hover{ border-color: var(--pink-bg); }
-    .ing-btn.selected{
-      background: #ffe3ec;
-      border-color: var(--pink-bg);
-      color: var(--pink-dark);
-    }
-
-    /* White Plastic Cup Visualizer */
-    .visualizer-container{
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem 2rem;
-      background: linear-gradient(180deg, #fff5f7 0%, #ffe3ec 100%);
-      border-radius: 22px;
-      margin-bottom: 1.8rem;
-      min-height: 280px;
-      border: 2px solid #ffd1df;
-    }
-    
-    
-    
-    
-    
-
-    
-    
-    
-    
-
-    .price-summary{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.8rem;
-      padding-top: 1.2rem;
-      border-top: 2px dashed #ffe3ec;
-    }
-    .total-price{ font-size: 2.3rem; font-weight: 900; color: var(--text-main); }
-
-    /* Add-ons & Allergy */
-    .addons-grid{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-    .addon-card{
-      background: #ffffff;
-      border-radius: var(--radius);
-      padding: 2.2rem;
-      box-shadow: 0 15px 35px rgba(255, 101, 153, 0.08);
-      border: 2px solid #ffe3ec;
-    }
-    .addon-icon{ font-size: 2.5rem; margin-bottom: 1rem; }
-    .addon-card h3{ font-size: 1.3rem; font-weight: 900; margin-bottom: 0.4rem; color: var(--text-main); }
-    .addon-price{ font-size: 0.85rem; font-weight: 900; color: var(--pink-dark); text-transform: uppercase; margin-bottom: 0.8rem; display: block; letter-spacing: 1px; }
-    .addon-card p{ color: var(--text-muted); font-size: 0.95rem; font-weight: 600; }
-
-    .allergy-grid{
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2.2rem;
-      margin-bottom: 2.2rem;
-    }
-    @media (max-width: 768px){
-      .allergy-grid{ grid-template-columns: 1fr; }
-    }
-    .allergy-card{
-      background: #ffffff;
-      border-radius: var(--radius);
-      padding: 2.8rem;
-      box-shadow: 0 15px 35px rgba(255, 101, 153, 0.08);
-      border: 2px solid #ffe3ec;
-    }
-    .step-num{
-      width: 40px;
-      height: 40px;
-      background: #ffe3ec;
-      color: var(--pink-dark);
-      font-weight: 900;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.2rem;
-      font-size: 1rem;
-    }
-    .allergy-card h3{ font-size: 1.35rem; font-weight: 900; margin-bottom: 0.8rem; color: var(--text-main); }
-    .allergy-card p{ color: var(--text-muted); font-size: 0.95rem; font-weight: 600; }
-    
-    .rule-banner{
-      background: #00b894;
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 2.8rem;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 184, 148, 0.25);
-    }
-    .rule-banner h3{ font-size: 1.6rem; font-weight: 900; margin-bottom: 0.5rem; }
-    .rule-banner p{ font-size: 1.15rem; opacity: 0.95; font-weight: 700; }
-
-    /* Contact Box */
-    .contact-container{ max-width: 800px; margin: 0 auto; }
-    .contact-box{
-      background: var(--text-main);
-      border-radius: 36px;
-      padding: 4rem 3rem;
-      color: #fff;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(43, 18, 32, 0.3);
-    }
-    .contact-form{
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      margin-top: 2rem;
-    }
-    .input-field{
-      background: #401b2f;
-      border: 2px solid #592542;
-      padding: 1.2rem 1.5rem;
-      border-radius: 18px;
-      color: #fff;
-      font-size: 1rem;
-      font-family: inherit;
-      font-weight: 600;
-    }
-    .input-field:focus{ outline: none; border-color: var(--pink-bg); }
-
-    footer{
-      text-align: center;
-      padding: 3.5rem 2rem;
-      background: #1a0a13;
-      color: #b8869c;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-  
-
-    /* Hand-drawn Overturned styling — no mascot images added yet */
-    body{ font-family: 'Mali', cursive; }
-    h1, h2, h3, .logo-text, .btn-action, .nav-links a, .nav-icon-btn,
-    .size-title, .size-price, .smoothie-tag, .step-num{ font-family: 'Sniglet', cursive; font-weight: 400; }
-    .logo-text{ letter-spacing: .2px; }
-    .hero{ border-bottom-left-radius: 64px 76px; border-bottom-right-radius: 72px 58px; }
-    .section-head{ letter-spacing: .1px; }
-    .section-head::after{ content: ''; display: block; width: 94px; height: 5px; background: var(--pink-light); border-radius: 60% 35% 50% 40%; margin: .45rem auto 0; transform: rotate(-1.5deg); }
-    .menu-card, .panel-card, .addon-card, .allergy-card{ border: 2.5px solid #f5bfd0; box-shadow: 4px 5px 0 rgba(224,72,122,.13); border-radius: 24px 28px 22px 30px; }
-    .menu-card:nth-child(2n){ border-radius: 28px 22px 30px 24px; transform: rotate(.25deg); }
-    .menu-card:nth-child(odd){ transform: rotate(-.2deg); }
-    .menu-card:hover{ transform: translateY(-4px) rotate(0deg); box-shadow: 5px 6px 0 rgba(224,72,122,.18); }
-    .menu-card-img, .visualizer-container{ border: 2px solid rgba(224,72,122,.22); border-radius: 18px 22px 16px 20px; }
-    .smoothie-tag{ border-radius: 8px 14px 10px 12px; transform: rotate(-1deg); }
-    .btn-action{ border-radius: 14px 18px 12px 16px; box-shadow: 3px 4px 0 rgba(224,72,122,.2); }
-    .btn-action:hover{ transform: translateY(-2px) rotate(-.3deg); }
-    .size-btn{ border-radius: 12px 16px 13px 15px; border-width: 2.5px; box-shadow: 2px 2px 0 rgba(224,72,122,.1); }
-    .size-btn:nth-child(2){ transform: rotate(.4deg); }
-    .size-btn:nth-child(3){ transform: rotate(-.4deg); }
-    .ing-btn{ border-radius: 12px 15px 13px 11px; border-width: 2.5px; box-shadow: 2px 2px 0 rgba(224,72,122,.08); font-family: 'Mali', cursive; }
-    .nav-icon-btn{ box-shadow: 2px 3px 0 rgba(224,72,122,.18); }
-    .contact-box{ border-radius: 28px 36px 30px 22px; box-shadow: 5px 6px 0 rgba(43,18,32,.14); }
-    .input-field{ border-radius: 13px 17px 14px 12px; font-family: 'Mali', cursive; }
-    @media (prefers-reduced-motion: reduce){ *, *::before, *::after{ animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-
-
-    /* Whole-site hand-drawn finish: imperfect edges, marker shadows, slight wobble */
-    :root{ --sketch-ink: #2b1220; --sketch-pink: #e0487a; }
-    body{ background-image: radial-gradient(rgba(224,72,122,.06) .7px, transparent .7px); background-size: 13px 13px; }
-    h1,h2,h3,.logo-text,.btn-action,.nav-links a,.nav-icon-btn,.size-title,.size-price,.smoothie-tag,.step-num{ font-family: 'Sniglet', cursive; font-weight: 400 !important; }
-    .hero{ border-bottom-left-radius: 58px 76px; border-bottom-right-radius: 78px 52px; }
-    .hero-content h1{ text-shadow: 2px 2px 0 rgba(43,18,32,.13); letter-spacing: .2px; }
-    .hero-bowl{ border: 3px solid var(--sketch-ink); box-shadow: 7px 8px 0 rgba(43,18,32,.16); }
-    .section-container{ position: relative; }
-    .section-head::after{ height: 5px; width: 112px; border-radius: 47% 30% 55% 38%; transform: rotate(-2deg); }
-    .section-sub{ font-weight: 500; }
-    .menu-card, .panel-card, .addon-card, .allergy-card, .contact-box, .rule-banner{
-      border: 2.5px solid var(--sketch-ink) !important; box-shadow: 4px 5px 0 rgba(43,18,32,.16) !important;
-      border-radius: 23px 28px 21px 26px !important;
-    }
-    .menu-card:nth-child(odd), .addon-card:nth-child(odd), .allergy-card:nth-child(odd){ transform: rotate(-.35deg); }
-    .menu-card:nth-child(even), .addon-card:nth-child(even), .allergy-card:nth-child(even){ transform: rotate(.35deg); }
-    .menu-card:hover{ transform: translateY(-4px) rotate(0deg) !important; }
-    .panel-card{ border-radius: 26px 21px 28px 23px !important; }
-    .menu-card-img, .visualizer-container{ border: 2px solid rgba(43,18,32,.38) !important; border-radius: 18px 22px 16px 20px !important; }
-    .smoothie-tag{ border: 1.5px solid var(--sketch-pink); border-radius: 9px 13px 10px 12px; transform: rotate(-1.2deg); }
-    .btn-action{ border: 2px solid var(--sketch-ink); border-radius: 13px 18px 12px 16px; box-shadow: 3px 4px 0 rgba(43,18,32,.2); }
-    .btn-action:hover{ transform: translateY(-2px) rotate(-.4deg); }
-    .size-btn{ border: 2.5px solid var(--sketch-ink) !important; box-shadow: 3px 4px 0 var(--sketch-ink) !important; }
-    .size-btn.active{ outline: 2px dashed var(--sketch-pink); outline-offset: 3px; }
-    .ing-btn{ border: 2px solid var(--sketch-ink); border-radius: 12px 16px 13px 11px; box-shadow: 2px 3px 0 rgba(43,18,32,.12); }
-    .ing-btn.selected{ outline: 1.5px dashed var(--sketch-pink); outline-offset: 2px; }
-    .nav-icon-btn{ border: 2px solid var(--sketch-ink); box-shadow: 2px 3px 0 rgba(43,18,32,.18); }
-    .thumb-pill{ border: 2.5px solid var(--sketch-ink); box-shadow: 3px 4px 0 rgba(43,18,32,.15); }
-    .contact-box{ border-radius: 28px 35px 25px 22px !important; }
-    .input-field{ border: 2px solid #a94a70; border-radius: 13px 17px 14px 12px; }
-    .rule-banner{ border-radius: 24px 29px 21px 26px !important; }
-    footer{ border-top: 2px solid rgba(255,143,179,.5); }
-    @media (max-width: 700px){ .menu-card:nth-child(odd), .menu-card:nth-child(even), .addon-card:nth-child(odd), .addon-card:nth-child(even), .allergy-card:nth-child(odd), .allergy-card:nth-child(even){ transform: rotate(0deg); } }
-
-  /* ===== Overturned hand-drawn look: size chart is the style reference =====
-   Sniglet Regular 400; paper-white canvas; marker outlines; purple/pink/yellow scribbles. */
-:root{
-  --cream: #fffdf9;
-  --text-main: #111111;
-  --text-muted: #29242d;
-  --pink-bg: #ec5d91;
-  --pink-dark: #c83c76;
-  --pink-light: #ff8bb5;
-  --purple-ink: #963ed0;
-  --marker-yellow: #ffd34f;
-}
-body{
-  font-family: 'Mali', cursive !important;
-  background-color: #fffdf9;
-  background-image: radial-gradient(rgba(30,20,20,.035) .7px, transparent .8px);
-  background-size: 9px 9px;
-  color: #111;
-}
-h1,h2,h3,h4,.logo-text,.btn-action,.nav-links a,.nav-icon-btn,.size-title,.size-price,.smoothie-tag,.step-num,.chart-label,.chart-price{
-  font-family: 'Sniglet', cursive !important;
-  font-weight: 400 !important;
-}
-header{ position: relative; padding: 1.1rem 2rem; background:#fffdf9; border-bottom: 3px solid #111; }
-header::after{ content:""; position:absolute; bottom:-7px; left:1%; width:98%; height:9px; background:var(--purple-ink); border-radius:55% 40% 60% 35%; transform:rotate(-.4deg); }
-.navbar{ flex-wrap:wrap; gap:1rem; }
-.logo-text{ color:#111 !important; text-transform:none; }
-.logo-text span{ color:var(--purple-ink) !important; }
-.nav-links a{ color:#111 !important; font-size:1.05rem; }
-.nav-icon-btn{ border:2.5px solid #111; box-shadow:3px 3px 0 var(--purple-ink); border-radius:13px 17px 12px 15px; }
-.hero{ min-height: auto; background:#fffdf9 !important; color:#111; padding:4.2rem 2.4rem 3.8rem; border-radius:0 !important; border-bottom:3px solid #111; overflow:visible; }
-.hero-content h1{ color:#111 !important; text-shadow:none; font-weight:400 !important; letter-spacing:0; }
-.hero-content p{ color:#29242d !important; font-weight:500; }
-.hero-bowl{ background:#fff !important; border:3px solid #111; box-shadow:6px 7px 0 rgba(0,0,0,.15); }
-.thumb-pill{ border:2.5px solid #111; box-shadow:3px 4px 0 rgba(0,0,0,.15); }
-.section-container{ padding:3.8rem 2rem; }
-.section-head{ font-size:clamp(2rem,4vw,2.8rem); letter-spacing:0; font-weight:400 !important; }
-.section-head::after{ background:var(--purple-ink) !important; height:5px; width:105px; border-radius:52% 30% 60% 35%; transform:rotate(-1.8deg); }
-.section-sub{ font-weight:500; color:#28232c; }
-.menu-grid{ gap:1.8rem; }
-.menu-card,.panel-card,.addon-card,.allergy-card,.contact-box,.rule-banner{
-  border:2.5px solid #111 !important; box-shadow:4px 5px 0 rgba(0,0,0,.14) !important;
-  border-radius:24px 28px 22px 26px !important; background:#fffdf9 !important;
-}
-.menu-card:nth-child(odd),.addon-card:nth-child(odd),.allergy-card:nth-child(odd){ transform:rotate(-.35deg); }
-.menu-card:nth-child(even),.addon-card:nth-child(even),.allergy-card:nth-child(even){ transform:rotate(.35deg); }
-.menu-card:hover{ transform:translateY(-4px) rotate(0deg) !important; box-shadow:5px 6px 0 rgba(0,0,0,.17) !important; border-color:#111 !important; }
-.menu-card-img,.visualizer-container{ border:2.5px solid #111 !important; border-radius:17px 22px 16px 20px !important; }
-.bg-strawberry{ background:#fff0f3 !important; }
-.bg-tropical{ background:#fff6dc !important; }
-.bg-berry{ background:#f4eaff !important; }
-.bg-lab{ background:#fff !important; color:#111 !important; }
-.menu-card h3,.panel-card h3,.addon-card h3,.allergy-card h3{ color:#111 !important; font-weight:400 !important; }
-.menu-ingredients{ color:#8d3bbf !important; font-weight:500; }
-.menu-desc{ color:#27222b !important; font-weight:500; }
-.smoothie-tag{ border:2px solid #111; border-radius:9px 13px 10px 12px; background:#ffb4cb !important; color:#111 !important; transform:rotate(-1deg); }
-.btn-action{ background:#ff8bb5 !important; color:#111 !important; border:2.5px solid #111 !important; border-radius:13px 18px 12px 16px !important; box-shadow:3px 4px 0 #111 !important; font-weight:400 !important; }
-.btn-action:hover{ background:#ffd34f !important; color:#111 !important; transform:translateY(-2px) rotate(-.4deg); }
-.size-btn,.ing-btn{ border:2.5px solid #111 !important; border-radius:13px 17px 12px 15px !important; box-shadow:3px 4px 0 #111 !important; background:#fffdf9 !important; }
-.size-btn.active,.ing-btn.selected{ background:#ffdeed !important; outline:2px dashed #963ed0; outline-offset:3px; }
-.size-title,.size-price{ font-weight:400 !important; color:#111 !important; }
-.visualizer-container{ background:#fffdf9 !important; border-style:dashed !important; min-height:300px; }
-
-
-
-
-
-
-
-
-
-.price-summary{ border-top:2px dashed #111 !important; }
-.total-price{ font-family:'Sniglet',cursive !important; font-weight:400 !important; color:#111 !important; }
-.addon-card:nth-child(1){ background:#fff6dc !important; }
-.addon-card:nth-child(2){ background:#f4eaff !important; }
-.addon-card:nth-child(3){ background:#fff0f3 !important; }
-.allergy-card{ background:#fffdf9 !important; }
-.step-num{ border:2px solid #111; background:#ffdeed !important; color:#111 !important; }
-.rule-banner{ background:#fff6dc !important; color:#111 !important; }
-.rule-banner h3,.rule-banner p{ color:#111 !important; font-weight:400 !important; }
-.contact-box{ background:#fffdf9 !important; color:#111 !important; }
-.contact-box h2,.contact-box p{ color:#111 !important; }
-.input-field{ background:#fff !important; color:#111 !important; border:2.5px solid #111 !important; border-radius:13px 17px 12px 15px !important; }
-footer{ background:#fffdf9 !important; color:#111 !important; border-top:3px solid #111; font-weight:400; }
-.rule-banner,.contact-box{ box-shadow:4px 5px 0 rgba(0,0,0,.14) !important; }
-@media(max-width:700px){
- header{ padding:1rem; }
- .nav-links{ gap:.8rem 1rem; flex-wrap:wrap; justify-content:center; }
- .hero{ padding:3rem 1.25rem; }
- .hero-container{ gap:2rem; }
- .section-container{ padding:3rem 1rem; }
- .menu-card:nth-child(odd),.menu-card:nth-child(even),.addon-card:nth-child(odd),.addon-card:nth-child(even),.allergy-card:nth-child(odd),.allergy-card:nth-child(even){ transform:rotate(0); }
-}
-/* Hand-painted size chart cards (visual reference unchanged conceptually) */
-.size-chart-section{ padding-top:3.5rem; }
-.size-chart-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; max-width:1100px; margin:0 auto; }
-.size-chart-card{ position:relative; min-height:370px; padding:1.25rem 1rem 1.5rem; text-align:center; overflow:hidden; border:3px solid #111; border-radius:29px 38px 25px 33px; background:#fffdf9; box-shadow:4px 5px 0 #111; }
-.size-chart-card:nth-child(2){ transform:rotate(.45deg); border-radius:35px 25px 32px 27px; }
-.size-chart-card:nth-child(3){ transform:rotate(-.4deg); border-radius:25px 34px 30px 26px; }
-.chart-splash{ height:52px; position:absolute; width:82%; top:55%; left:9%; z-index:0; border-radius:40% 20% 50% 35%; filter:saturate(.95); }
-.pink-splash{ background:#ff8bb5; transform:rotate(-2deg); }
-.yellow-splash{ background:#ffd34f; transform:rotate(1.5deg); }
-.purple-splash{ background:#b77ae5; transform:rotate(-1deg); }
-
-
-
-
-
-
-
-
-.chart-label{ position:relative; z-index:1; display:flex; flex-direction:column; margin-top:.1rem; font-size:1.85rem; line-height:1.05; color:#111; }
-.chart-label small{ font-size:1.15rem; }
-.chart-price{ position:relative; z-index:1; margin-top:1.2rem; font-size:2.6rem; color:#111; letter-spacing:.5px; }
-@media(max-width:760px){ .size-chart-grid{ grid-template-columns:1fr; max-width:330px; gap:1.5rem; } .size-chart-card{ min-height:330px; } .size-chart-card:nth-child(2),.size-chart-card:nth-child(3){ transform:none; } }
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Hand-sketched cup correction + monochrome/brand-accent emoji treatment */
-.sketch-icon{ display:inline-block; filter:grayscale(1) contrast(1.45) brightness(.55); transform:rotate(-3deg); }
-.menu-card-img .sketch-icon{ filter:grayscale(1) contrast(1.5) brightness(.45); transform:rotate(-5deg); text-shadow:1px 1px 0 #111; }
-.thumb-pill .sketch-icon{ filter:grayscale(1) contrast(1.5) brightness(.35); }
-#heroBowl{ filter:grayscale(1) contrast(1.3) brightness(.35); }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* REFERENCE-INSPIRED FULL SITE SKETCH PASS */
-:root{
- --paper:#fffdf8; --ink:#171414; --purple:#963bd1; --yellow:#f4c936; --pink:#f26998;
- --text-main:#171414; --text-muted:#4b4145; --cream:#fffdf8;
-}
-body{background-color:var(--paper)!important;background-image:radial-gradient(rgba(20,16,16,.055) .75px,transparent .75px)!important;background-size:12px 12px!important;color:var(--ink)!important;font-family:'Mali',cursive!important}
-h1,h2,h3,.logo-text,.btn-action,.nav-links a,.nav-icon-btn,.size-title,.size-price,.smoothie-tag,.step-num,.chart-label,.chart-price{font-family:'Sniglet',cursive!important;font-weight:400!important;color:var(--ink)}
-/* sticky hand-drawn menu strip */
-header{position:sticky!important;top:0!important;left:auto!important;background:var(--paper)!important;padding:10px clamp(12px,3vw,38px)!important;border-bottom:3px solid var(--ink)!important;z-index:1000!important}
-header::after{content:"";position:absolute;bottom:-5px;left:0;right:0;height:8px;background:var(--purple);clip-path:polygon(0 35%,12% 60%,24% 30%,38% 70%,51% 35%,66% 70%,80% 35%,94% 65%,100% 30%,100% 60%,94% 85%,80% 55%,66% 95%,51% 60%,38% 95%,24% 55%,12% 90%,0 65%)}
-.navbar{gap:1rem}
-.nav-links a{color:var(--ink)!important;font-weight:400!important}
-.nav-icon-btn{border:2.5px solid var(--ink)!important;background:#f0d7ff!important;color:var(--ink)!important;box-shadow:3px 3px 0 var(--ink)!important}
-.hero{background:var(--paper)!important;color:var(--ink)!important;border-bottom:4px solid var(--ink)!important;border-radius:0 0 36px 45px!important;position:relative}
-.hero-content h1,.hero-content p{color:var(--ink)!important}
-.hero-content h1{font-size:clamp(2.5rem,5.5vw,4.5rem)!important;text-shadow:2px 2px 0 rgba(150,59,209,.2)!important}
-.hero::after{content:"✦   ✧   ★";position:absolute;right:4%;top:12%;font-size:2rem;color:var(--purple);transform:rotate(8deg);font-family:'Sniglet',cursive}
-.hero-bowl{border:3px solid var(--ink)!important;box-shadow:5px 6px 0 var(--ink)!important;background:#fff!important;border-radius:48% 52% 46% 54%!important}
-.thumb-pill{border:2.5px solid var(--ink)!important;box-shadow:2px 3px 0 var(--ink)!important}
-.section-container{position:relative}
-.section-head{font-size:clamp(2rem,4vw,2.8rem)!important;letter-spacing:0!important;text-shadow:1px 1px 0 rgba(150,59,209,.18)}
-.section-head::after{background:var(--purple)!important;width:105px!important;height:5px!important;border-radius:45% 30% 55% 40%!important;transform:rotate(-2deg)!important}
-.section-sub{font-weight:500!important;color:#302832!important}
-.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2.2rem 3rem!important}
-.menu-card{background:transparent!important;border:0!important;border-bottom:3px solid var(--ink)!important;border-radius:2px 4px 3px 2px!important;box-shadow:none!important;padding:1.25rem 1rem 1.5rem!important;position:relative!important;display:grid!important;grid-template-columns:84px 1fr!important;column-gap:1rem!important;align-items:start!important}
-.menu-card:nth-child(odd){transform:rotate(-.25deg)!important}.menu-card:nth-child(even){transform:rotate(.3deg)!important}
-.menu-card:hover{transform:translateY(-3px) rotate(0deg)!important;box-shadow:none!important}
-.menu-card>div:first-child{display:contents!important}
-.menu-card-img{grid-column:1!important;grid-row:1 / span 5!important;width:76px!important;height:76px!important;margin:0!important;border:2px solid var(--ink)!important;border-radius:45% 52% 48% 50%!important;background:var(--paper)!important;font-size:2.8rem!important;align-self:start!important}
-.menu-card .smoothie-tag{grid-column:2!important;grid-row:1!important;justify-self:start!important;font-size:.76rem!important;font-weight:400!important;letter-spacing:.4px!important;color:var(--ink)!important;background:#f6df78!important;border:0!important;border-radius:2px 4px 3px 2px!important;padding:.18rem .45rem!important;margin:0 0 .25rem!important;transform:rotate(-.6deg)!important}
-.menu-card h3{grid-column:2!important;grid-row:2!important;font-size:1.55rem!important;margin:0!important;line-height:1.15!important;font-weight:400!important;position:relative!important}
-.menu-card h3::after{content:"";display:block;height:3px;width:min(100%,220px);background:var(--yellow);border-radius:45% 35% 50% 40%;margin:.28rem 0 .45rem;transform:rotate(-.5deg)}
-.menu-ingredients{grid-column:2!important;grid-row:3!important;color:#43343d!important;font-size:.88rem!important;font-weight:500!important;margin:0 0 .45rem!important}
-.menu-desc{grid-column:2!important;grid-row:4!important;color:#403741!important;font-weight:500!important;font-size:.94rem!important;margin:0 0 .75rem!important}
-.menu-card .btn-action{grid-column:2!important;grid-row:5!important;width:auto!important;justify-self:start!important;display:inline-block!important;padding:.45rem 1rem!important;background:#f2d7ff!important;color:var(--ink)!important;border:2px solid var(--ink)!important;border-radius:8px 12px 9px 11px!important;box-shadow:2px 3px 0 var(--ink)!important;font-weight:400!important}
-.menu-card.bg-lab{background:transparent!important;color:var(--ink)!important}
-.menu-card.bg-lab h3,.menu-card.bg-lab .menu-ingredients,.menu-card.bg-lab .menu-desc{color:var(--ink)!important}
-.menu-card.bg-lab .menu-card-img{background:#fffdf8!important}
-.menu-card.bg-lab .smoothie-tag{background:#f6df78!important;color:var(--ink)!important}
-.menu-card.bg-lab .btn-action{background:#f2d7ff!important;color:var(--ink)!important}
-.menu-card::after{content:"✧";position:absolute;right:8px;top:6px;color:var(--purple);font-size:1.35rem;transform:rotate(10deg)}
-
-
-
-
-
-
-
-.chart-label{font-weight:400!important}
-.chart-price{font-size:clamp(2.1rem,4vw,2.7rem)!important;font-weight:400!important;color:var(--ink)!important;letter-spacing:0!important;display:inline-block!important;animation:priceWiggle 3.8s ease-in-out infinite!important;transform-origin:center!important}
-@keyframes priceWiggle{0%,100%{transform:rotate(-1deg) scale(1)}50%{transform:rotate(1deg) scale(1.035)}}
-.size-chart-card{border:3px solid var(--ink)!important;border-radius:26px 32px 24px 30px!important;box-shadow:4px 5px 0 var(--ink)!important;background:var(--paper)!important}
-.size-chart-card:nth-child(2){transform:rotate(.35deg)!important}.size-chart-card:nth-child(3){transform:rotate(-.35deg)!important}
-.chart-splash{filter:none!important;border-radius:42% 58% 45% 55%!important}
-.panel-card,.addon-card,.allergy-card,.contact-box,.rule-banner,.visualizer-container,.size-btn,.ing-btn,.input-field{border:2.5px solid var(--ink)!important;box-shadow:3px 4px 0 rgba(23,20,20,.16)!important;border-radius:18px 23px 19px 22px!important}
-.btn-action{font-weight:400!important;border:2.5px solid var(--ink)!important;border-radius:12px 17px 11px 15px!important;box-shadow:3px 4px 0 var(--ink)!important;background:#f1d7ff!important;color:var(--ink)!important}
-.btn-action:hover{transform:translateY(-2px) rotate(-.5deg)!important}
-.size-btn{background:#fff8df!important}.size-btn.active{background:#f4df88!important}
-.ing-btn{font-family:'Mali',cursive!important;font-weight:500!important;background:#fff!important}
-.section-container::before{content:"✦";position:absolute;left:2%;top:2.5rem;color:var(--purple);font-size:1.5rem;transform:rotate(-13deg);pointer-events:none}
-.section-container::after{content:"✧";position:absolute;right:2%;top:3rem;color:var(--purple);font-size:1.5rem;transform:rotate(12deg);pointer-events:none}
-footer{border-top:3px solid var(--ink)!important;background:var(--paper)!important;color:var(--ink)!important}
-@media(max-width:760px){.menu-grid{grid-template-columns:1fr!important;gap:1.5rem!important}.menu-card{grid-template-columns:65px 1fr!important;padding:1rem .4rem 1.25rem!important}.menu-card-img{width:60px!important;height:60px!important;font-size:2.2rem!important}.menu-card h3{font-size:1.35rem!important}}
-@media(prefers-reduced-motion:reduce){.chart-price{animation:none!important}}
-
-
-/* Cup illustration rebuild v2 — dimensional ink, straw behind lid */
-:root{ --ink:#171414; --paper:#fffdf8; --purple:#963bd1; --yellow:#f4c936; }
-
-
-
-
-
-
-
-
-.chart-label{font-family:Sniglet,cursive!important;font-weight:400!important}
-.chart-price{font-family:Sniglet,cursive!important;font-weight:400!important;text-shadow:.5px .6px 0 #111!important;animation:priceWiggle 3.3s ease-in-out infinite!important}
-.size-chart-card{overflow:visible!important;border-radius:31px 39px 26px 34px!important;box-shadow:4px 5px 0 #171414!important}
-.chart-splash{height:58px!important;border-radius:46% 25% 52% 35%!important;top:57%!important}
-.pink-splash{background:#f26998!important}.yellow-splash{background:#f4c936!important}.purple-splash{background:#963bd1!important}
-
-
-
-
-
-
-
-
-
-/* loosen the whole page into a marker menu */
-.menu-card{border-bottom:3px solid #171414!important;position:relative!important}
-.menu-card h3{font-family:Sniglet,cursive!important;font-weight:400!important}
-.menu-card h3::after{height:4px!important;background:#f4c936!important;box-shadow:1px 1px 0 rgba(150,59,209,.15)!important}
-.menu-card::after{content:"✦" !important;color:#963bd1!important;font-size:1.25rem!important}
-.section-head{font-family:Sniglet,cursive!important;font-weight:400!important}
-.btn-action,.nav-icon-btn,.size-btn,.ing-btn,.panel-card,.addon-card,.allergy-card,.contact-box{border-color:#171414!important;box-shadow:3px 4px 0 rgba(23,20,20,.22)!important}
-.btn-action{background:#f0d7ff!important}
-.section-container::before,.section-container::after{color:#963bd1!important}
-@media(max-width:760px){.size-chart-card{min-height:350px!important}}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media(max-width:760px){.size-chart-card{min-height:350px!important}}
-
-/* SVG CUP ART — styling is layout only; cup form is vector paths */
-.smoothie-cup-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 3px 1px rgba(20,15,20,.12))}
-.chart-cup{width:132px;height:190px;margin:1.8rem auto 1rem;position:relative}
-.size-medium .chart-cup{width:142px;height:200px;margin-top:1.5rem}
-.size-large .chart-cup{width:152px;height:216px;margin-top:1.2rem}
-.chart-cup .cup-art-label text{font-size:15px}
-.chart-cup .cup-art-straw{transform:translate(0,3px)}
-.cup-wrapper{height:245px;overflow:visible;display:flex;align-items:center;justify-content:center}
-.white-cup{width:170px;height:230px;position:relative;display:block;overflow:visible}
-.white-cup.small{width:150px;height:215px}
-.white-cup.medium{width:165px;height:232px}
-.white-cup.large{width:180px;height:252px}
-.white-cup .smoothie-cup-art{width:100%;height:100%}
-.visualizer-container{min-height:300px;display:flex;align-items:center;justify-content:center}
-@media(max-width:760px){.size-chart-grid{gap:1.25rem}.chart-cup{width:126px;height:182px}.size-medium .chart-cup{width:136px;height:190px}.size-large .chart-cup{width:146px;height:206px}.cup-wrapper{height:245px}}
-
-
-/* Exact supplied Overturned Smoothies size-chart artwork */
-.overturned-size-chart{width:100%;max-width:1536px;margin:0 auto;padding:0;position:relative;overflow:hidden;background:#fff;box-sizing:border-box}
-.overturned-size-chart *,.overturned-size-chart *::before,.overturned-size-chart *::after{box-sizing:border-box}
-.overturned-size-chart__inner{width:100%;max-width:1536px;margin:0 auto;line-height:0}
-.overturned-size-chart__artwork{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
-@media(min-width:1024px){.overturned-size-chart{padding:0 12px}}
-@media(max-width:768px){.overturned-size-chart{padding:0 4px}}
-@media(max-width:480px){.overturned-size-chart{padding:0}.overturned-size-chart__artwork{width:100%;height:auto}}
-
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overturned Smoothies | Pure Fruit, No Fillers</title>
+<meta name="description" content="Pure fruit smoothies. Zero fillers. No added sugar. Meet the Overturned Smoothies menu and build your own blend.">
+<style>
 @font-face{font-family:'OVTSF';src:url(data:font/woff2;base64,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) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 /* OVTSF is the site's primary typeface. Keep emoji in their native system font. */
 html, body {
   font-family: 'OVTSF', 'Trebuchet MS', cursive;
   font-weight: 400;
 }
-body :where(h1,h2,h3,h4,h5,h6,p,a,li,label,span,strong,em,small,button,input,textarea,select,option,summary,figcaption,blockquote) {
-  font-family: 'OVTSF', 'Trebuchet MS', cursive;
-  font-weight: 400;
+:root{--ink:#111;--paper:#fffefa;--pink:#ef5d99;--yellow:#ffd43b;--purple:#a52be0;--muted:#4b4548}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'OVTSF','Trebuchet MS',cursive;line-height:1.35}
+a{color:inherit}button{font:inherit;color:inherit} .wrap{width:min(1180px,94%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.97);border-bottom:3px solid var(--ink)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:clamp(1.35rem,3vw,2rem);font-weight:bold;line-height:.9;text-decoration:none;max-width:210px}
+.navlinks{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);list-style:none;padding:0;margin:0}
+.navlinks a{text-decoration:none;font-size:1rem}.navlinks a:hover,.navlinks a:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.navlinks .active{background:var(--yellow);padding:8px 17px;border-radius:45% 55% 48% 52%;transform:rotate(-2deg)}
+.menu-toggle{display:none;background:var(--yellow);border:2px solid var(--ink);border-radius:12px;padding:7px 12px}
+.hero{padding:38px 0 28px;border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;min-height:390px}
+.kicker{font-size:1.05rem;font-weight:bold}.hero h1{font-size:clamp(3.4rem,8vw,7rem);line-height:.84;letter-spacing:-.04em;margin:12px 0}
+.hero p{font-size:clamp(1rem,2vw,1.35rem);max-width:560px;margin:14px 0 22px}
+.burst{color:var(--purple);font-size:2.5rem;letter-spacing:8px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border:3px solid var(--ink);background:var(--yellow);padding:11px 22px;border-radius:14px 19px 13px 17px;box-shadow:3px 4px 0 var(--ink);font-weight:bold;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:4px 6px 0 var(--ink)}
+.btn.pink{background:var(--pink)}.hero-art{display:flex;justify-content:center;align-items:center;position:relative;min-height:340px}
+.hero-cup{width:min(100%,390px);filter:drop-shadow(7px 8px 0 rgba(0,0,0,.12));transform:rotate(3deg)}
+.section{padding:30px 0 34px;border-bottom:3px solid var(--ink)}
+.section-title{text-align:center;font-size:clamp(2rem,4vw,3.4rem);line-height:1;margin:0 0 8px}
+.sub{text-align:center;font-size:1.1rem;margin:0 auto 22px;max-width:760px}
+.marker{display:table;margin:12px auto 20px;background:var(--yellow);padding:7px 26px;border-radius:40% 8% 35% 12%;transform:rotate(-1deg);font-size:clamp(1rem,2.5vw,1.55rem)}
+.chart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end}
+.chart-item{text-align:center;min-width:0}
+.cup-stage{height:260px;display:flex;align-items:end;justify-content:center;position:relative}
+.chart-cup{width:auto;max-width:85%;height:var(--cup-height);overflow:visible}
+.swash{display:block;margin:8px auto 4px;padding:7px 8px;width:92%;font-size:clamp(.95rem,2vw,1.35rem);font-weight:bold;border-radius:48% 10% 42% 12%;transform:rotate(-1deg)}
+.chart-item:nth-child(1) .swash{background:var(--pink)}.chart-item:nth-child(2) .swash{background:var(--yellow)}.chart-item:nth-child(3) .swash{background:var(--purple)}
+.price{font-size:clamp(1.8rem,4vw,3rem);font-weight:bold;margin:2px 0 0}
+.chart-note{text-align:center;margin:16px 0 0;font-size:.98rem}
+.menu-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:stretch}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.menu-card,.builder,.info-card{border:3px solid var(--ink);border-radius:20px 25px 18px 23px;box-shadow:3px 4px 0 var(--ink);background:#fff;padding:15px;min-width:0}
+.menu-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.menu-card h3{font-size:1.35rem;line-height:1.05;margin:6px 0}
+.menu-card p{margin:6px 0 12px}
+.paint{width:100%;padding:7px 5px;border-radius:40% 12% 45% 8%;font-weight:bold;font-size:1.12rem}
+.paint.pink{background:#ff9bc1}.paint.purple{background:#d58bff}.paint.yellow{background:#ffe16b}
+.fruit-art{height:88px;display:flex;align-items:center;justify-content:center;font-size:3.6rem;letter-spacing:-7px}
+.menu-card .btn{margin-top:auto;width:100%;padding:8px 10px}
+.builder{background:#fffef9}
+.builder h3{font-size:1.45rem;margin:0 0 5px;text-align:center}
+.builder-intro{text-align:center;margin:0 0 14px}
+.builder-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.step{border-right:2px solid var(--ink);padding:5px;text-align:center}.step:last-child{border:0}
+.step strong{display:block;font-size:.95rem}.step span{font-size:2rem;display:block}
+.choice-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.choice{border:2px solid var(--ink);background:white;border-radius:12px;padding:7px 10px;cursor:pointer}
+.choice[aria-pressed=true]{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+.builder .btn{display:block;text-align:center;margin:15px auto 0;width:max-content;max-width:100%}
+.builder-preview{display:flex;justify-content:center;align-items:end;height:105px;margin:6px 0}
+.preview-cup{height:var(--preview-height,82px);width:58px;border:3px solid var(--ink);border-radius:8px 8px 14px 14px;background:linear-gradient(90deg,#fff,#f4f0e8);position:relative;transition:height .2s}
+.preview-cup:before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;height:10px;background:#fff;border:3px solid var(--ink);border-radius:50%}
+.preview-cup:after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:58%;background:var(--fill,#ef5d99);border-radius:3px 3px 8px 8px}
+.price-live{text-align:center;font-size:1.25rem;font-weight:bold;margin-top:8px}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.info-card h3{font-size:1.35rem;margin:0 0 7px}.info-card p{margin:0}
+.info-card.follow{background:#ff9bc1}
+footer{text-align:center;padding:20px 10px;font-size:.9rem}
+:focus-visible{outline:3px dashed var(--purple);outline-offset:4px}
+@media(max-width:760px){
+ .nav{min-height:66px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:15px 5%;border-bottom:3px solid var(--ink);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}
+ .hero-grid{grid-template-columns:1fr;text-align:center;gap:4px}.hero p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-art{min-height:250px}.hero-cup{max-width:290px}
+ .chart-grid{gap:8px}.cup-stage{height:190px}.chart-cup{max-width:100%}.swash{font-size:.85rem;padding:6px 2px}.price{font-size:clamp(1.4rem,5vw,2rem)}
+ .menu-layout{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}
 }
-.sketch-icon, .nav-icon-btn, .addon-icon {
-  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-}
-input, textarea, button, select {
-  font-family: 'OVTSF', 'Trebuchet MS', cursive;
-}
+@media(max-width:460px){.wrap{width:92%}.section{padding:24px 0}.cup-stage{height:150px}.chart-cup{max-width:100%}.swash{font-size:.75rem}.price{font-size:1.35rem}.menu-grid{gap:9px}.menu-card{padding:10px}.menu-card h3{font-size:1.05rem}.fruit-art{height:65px;font-size:2.8rem}.builder-steps{gap:3px}.step{padding:3px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-  <!-- Navigation -->
-  <header>
-    <nav class="navbar">
-      <a href="#home" class="logo-text">smothie<span>s</span></a>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#sizes">Sizes & Prices</a></li>\n        <li><a href="#menu">Specialities</a></li>
-        <li><a href="#builder">Custom Studio</a></li>
-        <li><a href="#allergy">Safety</a></li>
-        <li><a href="https://lab.overturnedsmoothies.co.uk" target="_blank" style="color: #fff;">Flavor Lab 🧪</a></li>
-      </ul>
-      <div style="display: flex; gap: 1rem;">
-        <a href="#builder" class="nav-icon-btn">🛒</a>
-        <a href="#contact" class="nav-icon-btn">♥</a>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Hero Section (Inspired by reference layout) -->
-  <section id="home" class="hero">
-    <div class="hero-container">
-      <div class="hero-content">
-        <h1>SMOOTHIES</h1>
-        <p>Smoothies are great summertime drinks and snack for kids and families. It is refreshing, delicious as well as a source of protein, fibre, vitamins and minerals.</p>
-        
-        <!-- Interactive thumbnail row inspired by your ref image -->
-        <div class="hero-thumbs">
-          <div class="thumb-pill active" onclick="updateHero('🍓', 'Strawberry & Banana', 'bg-strawberry')"><span class="sketch-icon">🍓</span></div>
-          <div class="thumb-pill" onclick="updateHero('🥭', 'Tropical Blast', 'bg-tropical')"><span class="sketch-icon">🥭</span></div>
-          <div class="thumb-pill" onclick="updateHero('🍇', 'Berry Blizzard', 'bg-berry')"><span class="sketch-icon">🍇</span></div>
-          <div class="thumb-pill" onclick="updateHero('🧪', 'Mad Scientist Lab', 'bg-lab')"><span class="sketch-icon">🧪</span></div>
-        </div>
-      </div>
-
-      <div class="hero-display">
-        <div class="hero-bowl" id="heroBowl">🍓</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HAND-DRAWN SIZE & PRICE GUIDE -->
-  <section id="sizes" class="section-container size-chart-section" aria-label="Our Smoothies and Cup Sizes">
-  <div class="overturned-size-chart">
-    <div class="overturned-size-chart__inner">
-      <img class="overturned-size-chart__artwork"
-        src="/images/overturned-size-chart.webp"
-        alt="Overturned Smoothies size chart: Small 350ml £2.49, Medium 500ml £3.49, Large 700ml £4.49"
-        width="1536" height="1024"
-        loading="lazy"
-        decoding="async">
-    </div>
-  </div>
-</section>
-
-  <!-- SECTION 1: SIGNATURE MENU (2x2 Grid with Mad Scientist Under Tropical Blast) -->
-  <section id="menu" class="section-container">
-    <h2 class="section-head">Freshly Blended Specialities</h2>
-    <p class="section-sub">Handcrafted recipes using pure, flash-frozen fruit with zero artificial fillers.</p>
-
-    <div class="menu-grid">
-      <!-- Item 1 -->
-      <div class="menu-card">
-        <div>
-          <div class="menu-card-img bg-strawberry"><span class="sketch-icon">🍓</span></div>
-          <span class="smoothie-tag">SMOOTHIE NO. 1</span>
-          <h3>Strawberry N’ Banana</h3>
-          <p class="menu-ingredients">Ice, Frozen Strawberries, Frozen Banana, Milk</p>
-          <p class="menu-desc">Just a classic ain’t it?</p>
-        </div>
-        <button class="btn-action" onclick="alert('Added Strawberry & Banana to your order!')">Select Blend</button>
-      </div>
-
-      <!-- Item 2 -->
-      <div class="menu-card">
-        <div>
-          <div class="menu-card-img bg-tropical"><span class="sketch-icon">🥭</span></div>
-          <span class="smoothie-tag">SMOOTHIE NO. 2</span>
-          <h3>Tropical Blast</h3>
-          <p class="menu-ingredients">Ice, Frozen Mango, Frozen Papaya, Frozen Pineapple</p>
-          <p class="menu-desc">This’ll take you to your imaginary Hawaii!</p>
-        </div>
-        <button class="btn-action" onclick="alert('Added Tropical Blast to your order!')">Select Blend</button>
-      </div>
-
-      <!-- Item 4: Berry Blizzard -->
-      <div class="menu-card">
-        <div>
-          <div class="menu-card-img bg-berry"><span class="sketch-icon">🍇</span></div>
-          <span class="smoothie-tag">SMOOTHIE NO. 3</span>
-          <h3>Berry Blizzard</h3>
-          <p class="menu-ingredients">Ice, Frozen Strawberries, Frozen Blackcurrant, Frozen Raspberries</p>
-          <p class="menu-desc">This is sour, sourlicious!</p>
-        </div>
-        <button class="btn-action" onclick="alert('Added Berry Blizzard to your order!')">Select Blend</button>
-      </div>
-<!-- Item 3: Mad Scientist (Placed under Tropical Blast) -->
-      <div class="menu-card bg-lab" style="color: #fff;">
-        <div>
-          <div class="menu-card-img" style="background: #190a13;"><span class="sketch-icon">🧪</span></div>
-          <span class="smoothie-tag" style="background: #401b2f; color: #ff8fb3;">SMOOTHIE NO. 4</span>
-          <h3 style="color: #fff;">The Mad Scientist</h3>
-          <p class="menu-ingredients" style="color: #ff8fb3;">Pick your baseline fruits & invent your own custom mashup!</p>
-          <p class="menu-desc" style="color: #d1a3b8;">Unleash your creativeness with this!</p>
-        </div>
-        <a href="https://lab.overturnedsmoothies.co.uk" target="_blank" class="btn-action" style="background: linear-gradient(135deg, #ff6599, #ff9f43); text-align: center; text-decoration: none; display: block;">⚡ Visit Flavor Lab</a>
-      </div>
-
-          </div>
-  </section>
-
-  <!-- SECTION 2: CUSTOM SMOOTHIE STUDIO (Interactive Builder & White Cup) -->
-  <section id="builder" class="section-container" style="padding-top: 0;">
-    <h2 class="section-head">Custom Smoothie Studio</h2>
-    <p class="section-sub">Select your cup size, pick fresh ingredients, and watch your drink come to life.</p>
-
-    <div class="builder-grid">
-      <!-- Left Column: Controls -->
-      <div class="panel-card">
-        <h3>1. Choose Cup Size</h3>
-        <div class="size-options">
-          <div class="size-btn active" onclick="selectSize('small', 2.49, '350ml')">
-            <span class="size-title">Small</span>
-            <span class="size-volume">350ml</span>
-            <span class="size-price">£2.49</span>
-          </div>
-          <div class="size-btn" onclick="selectSize('medium', 3.49, '500ml')">
-            <span class="size-title">Medium</span>
-            <span class="size-volume">500ml</span>
-            <span class="size-price">£3.49</span>
-          </div>
-          <div class="size-btn" onclick="selectSize('large', 4.49, '700ml')">
-            <span class="size-title">Large</span>
-            <span class="size-volume">700ml</span>
-            <span class="size-price">£4.49</span>
-          </div>
-        </div>
-
-        <h3>2. Select Fresh Ingredients</h3>
-        <div class="ingredient-group">
-          <span class="ingredient-label">Fruit Bases:</span>
-          <div class="ingredients-grid">
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Strawberry', 0, '#ff6599')"><span class="sketch-icon">🍓</span> Strawberry</button>
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Mango', 0, '#ffb142')"><span class="sketch-icon">🥭</span> Mango</button>
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Banana', 0, '#feca57')"><span class="sketch-icon">🍌</span> Banana</button>
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Pineapple', 0, '#ffeaa7')"><span class="sketch-icon">🍍</span> Pineapple</button>
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Raspberry', 0, '#ff6b81')"><span class="sketch-icon">🍇</span> Raspberry</button>
-          </div>
-        </div>
-
-        <div class="ingredient-group">
-          <span class="ingredient-label">Boosters (+50p each):</span>
-          <div class="ingredients-grid">
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Chia Seeds', 0.50, null)"><span class="sketch-icon">🌱</span> Chia Seeds</button>
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Oat Milk', 0.50, null)"><span class="sketch-icon">🥛</span> Oat Milk</button>
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Protein', 0.50, null)"><span class="sketch-icon">⚡</span> Protein</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: White Plastic Cup Visualizer -->
-      <div class="panel-card">
-        <h3>Your Custom Cup Preview</h3>
-        
-        <div class="visualizer-container">
-          <div class="cup-wrapper">
-            <div id="cup" class="white-cup small"><svg class="smoothie-cup-art builder" viewBox="0 0 220 300" role="img" aria-label="Illustrated smoothie cup" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <clipPath id="cupClip-builder"><path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z"/></clipPath>
- <linearGradient id="cupBody-builder" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d6d2cb"/><stop offset=".16" stop-color="#fffdf8"/><stop offset=".45" stop-color="#fff"/><stop offset=".76" stop-color="#eee9e1"/><stop offset="1" stop-color="#c8c2b9"/></linearGradient>
- <linearGradient id="cupLiquid-builder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0cb"/><stop offset="1" stop-color="#f15d92"/></linearGradient>
-</defs>
-<ellipse cx="112" cy="282" rx="65" ry="10" fill="#171414" opacity=".14"/>
-<g class="cup-art-straw"><path d="M139 38 L157 7 Q162 1 170 6 L177 11 L153 48" fill="#f8f4eb" stroke="#171414" stroke-width="5" stroke-linejoin="round"/><path d="M160 11 L167 15 M155 19 L162 23 M150 27 L157 31 M145 35 L152 39" stroke="#171414" stroke-width="3.5" stroke-linecap="round"/></g>
-<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="url(#cupBody-builder)" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
-<g clip-path="url(#cupClip-builder)">
- <path class="cup-art-liquid" id="cup-fill" d="M58 91 Q83 86 105 92 T165 89 L149 264 Q147 275 132 277 L88 277 Q76 275 74 263 Z" fill="#f15d92"/>
- <path d="M69 105 Q75 102 79 108 L91 263 Q92 270 85 270 L81 264 Z" fill="#fff" opacity=".26"/>
- <path d="M147 102 Q155 99 158 105 L145 265 Q143 273 136 273 L139 261 Z" fill="#171414" opacity=".1"/>
-</g>
-<path d="M53 63 Q65 74 73 79 L83 257" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-<path d="M44 54 L176 54 L151 267 Q149 282 133 284 L87 284 Q71 282 69 267 Z" fill="none" stroke="#171414" stroke-width="5" stroke-linejoin="round"/>
-<g class="cup-art-rim"><ellipse cx="110" cy="54" rx="68" ry="14" fill="#eee9e1" stroke="#171414" stroke-width="5"/><ellipse cx="110" cy="54" rx="55" ry="7.5" fill="#fff" stroke="#171414" stroke-width="3.5"/><path d="M49 54 Q109 67 171 54" fill="none" stroke="#a9a39b" stroke-width="2.5"/></g>
-<g class="cup-art-label"><path d="M74 147 Q111 139 146 147 L142 185 Q111 192 78 185 Z" fill="#fffdf8" stroke="#171414" stroke-width="3"/><text x="110" y="169" text-anchor="middle" font-family="OVTSF, cursive" font-size="17" fill="#171414">Overturned</text></g>
-</svg></div>
-          </div>
-        </div>
-
-        <div class="price-summary">
-          <div>
-            <div style="font-weight: 900; color: var(--text-main);" id="size-label">Small (350ml)</div>
-            <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;" id="ingredients-summary">Base size price</div>
-          </div>
-          <div class="total-price" id="total-price">£2.49</div>
-        </div>
-
-        <button class="btn-action" style="padding: 1.1rem; font-size: 1rem;" onclick="alert('This is a concept prototype! Direct online ordering is coming soon.')">Blend & Order Now 🚀</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ADD-ONS SECTION -->
-  <section id="addons" class="section-container" style="padding-top: 0;">
-    <h2 class="section-head">Menu Add-Ons & Rules</h2>
-    <p class="section-sub">Personalize your drink to fit your lifestyle.</p>
-
-    <div class="addons-grid">
-      <div class="addon-card">
-        <div class="addon-icon">💪</div>
-        <h3>Protein Powder Boost</h3>
-        <span class="addon-price">+50P EXTRA</span>
-        <p>Clean protein boost to power workouts and maintain fullness.</p>
-      </div>
-
-      <div class="addon-card">
-        <div class="addon-icon">🌾</div>
-        <h3>Oat Milk Upgrade</h3>
-        <span class="addon-price" style="color: #00b894;">100% FREE UPGRADE</span>
-        <p>Creamy dairy-free alternative for a silky smoothie texture.</p>
-      </div>
-
-      <div class="addon-card">
-        <div class="addon-icon">🚫</div>
-        <h3>No Added Sugar</h3>
-        <span class="addon-price" style="color: var(--pink-bg);">NATURAL FRUIT ONLY</span>
-        <p>We never use artificial syrups or unneeded added sugars.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ALLERGY SAFETY SECTION -->
-  <section id="allergy" class="section-container" style="padding-top: 0;">
-    <h2 class="section-head">Cross-Contamination Free Strategy</h2>
-    <p class="section-sub">How we keep customers with severe food allergies 100% safe.</p>
-
-    <div class="allergy-grid">
-      <div class="allergy-card">
-        <div class="step-num">1</div>
-        <h3>Fresh-to-Freeze Line</h3>
-        <p>We purchase fresh strawberries, bananas, mangoes, pineapples, and raspberries from quality produce aisles. They are washed, hand-chopped, and flash-frozen on flat trays before sorting into labeled containers.</p>
-      </div>
-
-      <div class="allergy-card">
-        <div class="step-num">2</div>
-        <h3>Strict Sanitization</h3>
-        <p>Every blender, pitcher, and utensil is thoroughly washed and sanitized between every order to maintain absolute safety standards.</p>
-      </div>
-    </div>
-
-    <div class="rule-banner">
-      <h3>The Overturned Rule</h3>
-      <p>"Because nothing is mixed together in a factory bag, your ingredients NEVER touch other cross-contaminants. Our stand is 100% allergy safe!"</p>
-    </div>
-  </section>
-
-  <!-- CONTACT FORM SECTION -->
-  <section id="contact" class="section-container" style="padding-top: 0;">
-    <div class="contact-container">
-      <div class="contact-box">
-        <h2 style="font-size: 2.5rem; font-weight: 900; letter-spacing: -1px;">Get in Touch</h2>
-        <p style="color: #b8869c; margin-top: 0.5rem; font-size: 1.05rem; font-weight: 600;">Send us your order preference or event catering inquiries!</p>
-
-        <form name="smoothie-contact" method="POST" data-netlify="true" class="contact-form">
-          <input type="text" name="name" class="input-field" placeholder="YOUR NAME (e.g. Alex)" required>
-          <input type="email" name="email" class="input-field" placeholder="EMAIL ADDRESS (alex@example.com)" required>
-          <textarea name="message" class="input-field" rows="4" placeholder="Mention your smoothie choice, size, and add-ons..." required></textarea>
-          <button type="submit" class="btn-action" style="padding: 1.2rem; font-size: 1.05rem;">Send Message 🚀</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Overturned Smoothies. Pure Fruit, No Fillers.</p>
-  </footer>
-
-  <script>
-    function updateHero(emoji, title, bgClass) {
-      document.getElementById('heroBowl').innerText = emoji;
-      document.querySelectorAll('.thumb-pill').forEach(el => el.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-    }
-
-    let currentBasePrice = 2.49;
-    let selectedSizeName = "Small";
-    let selectedVolume = "350ml";
-    let activeIngredients = [];
-
-    function selectSize(size, price, volume) {
-      currentBasePrice = price;
-      selectedSizeName = size.charAt(0).toUpperCase() + size.slice(1);
-      selectedVolume = volume;
-
-      const buttons = document.querySelectorAll('.size-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-
-      const cup = document.getElementById('cup');
-      cup.className = 'white-cup ' + size;
-
-      updateTotal();
-    }
-
-    function toggleIngredient(btn, name, extraPrice, color) {
-      btn.classList.toggle('selected');
-
-      const index = activeIngredients.findIndex(item => item.name === name);
-      if (index > -1) {
-        activeIngredients.splice(index, 1);
-      } else {
-        activeIngredients.push({ name, extraPrice, color });
-      }
-
-      const coloredFruits = activeIngredients.filter(i => i.color);
-      const fill = document.getElementById('cup-fill');
-      if (coloredFruits.length > 0) {
-        fill.setAttribute('fill', coloredFruits[coloredFruits.length - 1].color);
-      } else {
-        fill.setAttribute('fill', '#f15d92');
-      }
-
-      updateTotal();
-    }
-
-    function updateTotal() {
-      const extraCosts = activeIngredients.reduce((sum, item) => sum + item.extraPrice, 0);
-      const total = (currentBasePrice + extraCosts).toFixed(2);
-
-      document.getElementById('total-price').innerText = `£${total}`;
-      document.getElementById('size-label').innerText = `${selectedSizeName} (${selectedVolume})`;
-
-      const names = activeIngredients.map(i => i.name);
-      document.getElementById('ingredients-summary').innerText = names.length > 0 
-        ? names.join(', ') 
-        : 'Base size price';
-    }
-  </script>
-</body>
-</html>
-
+<header><nav class="nav wrap" aria-label="Main navigation">
+<a class="brand" href="#home">Overturned<br>Smoothies</a>
+<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+<ul class="navlinks" id="navLinks"><li><a class="active" href="#home">Home</a></li><li><a href="#sizes">Our Sizes</a></li><li><a href="#menu">Our Smoothies</a></li><li><a href="#builder">Build Your Own</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="burst">✦ &nbsp; ✦ &nbsp; ✦</div><h1>OUR<br>SMOOTHIES</h1><p>Pure fruit. Zero fillers. No added sugar.</p><div class="hero-actions"><a class="btn" href="#sizes">See our sizes</a><a class="btn pink" href="#menu">Meet the menu</a></div></div>
+<div class="hero-art">
+<svg class="hero-cup" viewBox="0 0 340 390" role="img" aria-label="A pink Overturned Smoothies cup"><path d="M112 86 L235 86 L213 326 Q210 347 190 350 L151 350 Q130 347 128 326Z" fill="#f45b9b" stroke="#111" stroke-width="8"/><path d="M128 100 Q174 110 220 100 L209 315 Q177 330 145 315Z" fill="#ff80b4"/><path d="M105 87 Q170 106 241 87 L237 112 Q170 132 109 111Z" fill="#fff" stroke="#111" stroke-width="7"/><path d="M166 86 L190 14 L207 20 L181 91" fill="#ffd43b" stroke="#111" stroke-width="7"/><path d="M104 86 Q170 46 242 86" fill="none" stroke="#111" stroke-width="7"/><path d="M127 83 Q170 32 220 83" fill="none" stroke="#111" stroke-width="5"/><path d="M146 174 Q174 165 207 174 L203 244 Q175 250 150 244Z" fill="#ffd43b" stroke="#111" stroke-width="4"/><text x="176" y="202" text-anchor="middle" font-size="19" font-weight="bold" fill="#111">Overturned</text><text x="176" y="226" text-anchor="middle" font-size="19" font-weight="bold" fill="#111">Smoothies</text><path d="M87 153 l-36 -18 M80 184 l-42 0 M91 220 l-28 25 M257 150 l36 -19 M265 185 l42 0 M254 220 l28 25" stroke="#ef5d99" stroke-width="13" stroke-linecap="round"/></svg>
+</div></div></section>
+<section class="section" id="sizes"><div class="wrap">
+<h2 class="section-title">OUR SIZE CHART</h2><p class="sub">Pure fruit. Zero fillers. No added sugar.</p><div class="marker">OUR SIZE CHARTING SYSTEM</div>
+<div class="chart-grid">
+<div class="chart-item"><div class="cup-stage"><svg class="chart-cup" style="--cup-height:170px" viewBox="0 0 180 240" role="img" aria-label="Small pink smoothie cup"><path d="M48 64 L132 64 L119 207 Q117 221 105 222 L75 222 Q62 220 61 207Z" fill="#ef5d99" stroke="#111" stroke-width="6"/><path d="M42 62 Q90 75 138 62 L135 78 Q90 91 45 78Z" fill="white" stroke="#111" stroke-width="5"/><path d="M82 63 L98 8 L111 12 L92 69" fill="#ffd43b" stroke="#111" stroke-width="5"/><path d="M43 62 Q90 25 137 62" fill="none" stroke="#111" stroke-width="5"/><text x="90" y="145" text-anchor="middle" font-size="15" font-weight="bold">Overturned</text><text x="90" y="164" text-anchor="middle" font-size="15" font-weight="bold">Smoothies</text></svg></div><div class="swash">Small (350ml)</div><div class="price">£2.49</div></div>
+<div class="chart-item"><div class="cup-stage"><svg class="chart-cup" style="--cup-height:205px" viewBox="0 0 180 240" role="img" aria-label="Medium yellow smoothie cup"><path d="M48 64 L132 64 L119 207 Q117 221 105 222 L75 222 Q62 220 61 207Z" fill="#ffc928" stroke="#111" stroke-width="6"/><path d="M42 62 Q90 75 138 62 L135 78 Q90 91 45 78Z" fill="white" stroke="#111" stroke-width="5"/><path d="M82 63 L98 8 L111 12 L92 69" fill="#ffd43b" stroke="#111" stroke-width="5"/><path d="M43 62 Q90 25 137 62" fill="none" stroke="#111" stroke-width="5"/><text x="90" y="145" text-anchor="middle" font-size="15" font-weight="bold">Overturned</text><text x="90" y="164" text-anchor="middle" font-size="15" font-weight="bold">Smoothies</text></svg></div><div class="swash">Medium (500ml)</div><div class="price">£3.49</div></div>
+<div class="chart-item"><div class="cup-stage"><svg class="chart-cup" style="--cup-height:240px" viewBox="0 0 180 240" role="img" aria-label="Large purple smoothie cup"><path d="M48 64 L132 64 L119 207 Q117 221 105 222 L75 222 Q62 220 61 207Z" fill="#a52be0" stroke="#111" stroke-width="6"/><path d="M42 62 Q90 75 138 62 L135 78 Q90 91 45 78Z" fill="white" stroke="#111" stroke-width="5"/><path d="M82 63 L98 8 L111 12 L92 69" fill="#ffd43b" stroke="#111" stroke-width="5"/><path d="M43 62 Q90 25 137 62" fill="none" stroke="#111" stroke-width="5"/><text x="90" y="145" text-anchor="middle" font-size="15" font-weight="bold">Overturned</text><text x="90" y="164" text-anchor="middle" font-size="15" font-weight="bold">Smoothies</text></svg></div><div class="swash">Large (700ml)</div><div class="price">£4.49</div></div>
+</div><p class="chart-note">Three sizes. One simple rule: just fruit, that's it.</p>
+</div></section>
+<section class="section" id="menu"><div class="wrap"><h2 class="section-title">OUR SMOOTHIES</h2><p class="sub">Pick your favourite blend.</p>
+<div class="menu-layout"><div class="menu-grid">
+<article class="menu-card"><div class="paint pink">Strawberry N’ Banana</div><div class="fruit-art">🍓 🍌</div><p>Just a classic ain't it?</p><a class="btn" href="#builder">Choose this</a></article>
+<article class="menu-card"><div class="paint purple">Berry Blizzard</div><div class="fruit-art">🫐 🍓</div><p>This is sour, sourlicious!</p><a class="btn" href="#builder">Choose this</a></article>
+<article class="menu-card"><div class="paint yellow">Tropical Blast</div><div class="fruit-art">🍍 🥭</div><p>This’ll take you to your imaginary Hawaii!</p><a class="btn" href="#builder">Choose this</a></article>
+<article class="menu-card"><div class="paint purple">Mad Scientist #4</div><div class="fruit-art">🥭 🥝</div><p>Unleash your creativeness with this!</p><a class="btn" href="https://lab.overturnedsmoothies.co.uk" target="_blank" rel="noopener">Visit Flavor Lab</a></article>
+</div>
+<div class="builder" id="builder"><h3>BUILD YOUR OWN</h3><p class="builder-intro">Create your perfect smoothie!</p><div class="builder-steps"><div class="step"><strong>1. Pick a size</strong><span>🥤</span></div><div class="step"><strong>2. Choose fruits</strong><span>🍓 🫐 🍌</span></div><div class="step"><strong>3. Add extras</strong><span>⭐</span></div></div>
+<p><strong>Choose your size</strong></p><div class="choice-row" id="sizeChoices"><button class="choice" data-size="small" aria-pressed="true">S · 350ml</button><button class="choice" data-size="medium" aria-pressed="false">M · 500ml</button><button class="choice" data-size="large" aria-pressed="false">L · 700ml</button></div>
+<div class="builder-preview"><div class="preview-cup" id="previewCup"></div></div>
+<p><strong>Choose fruit</strong></p><div class="choice-row" id="fruitChoices"><button class="choice" aria-pressed="false" data-fruit="Strawberry">🍓</button><button class="choice" aria-pressed="false" data-fruit="Blueberry">🫐</button><button class="choice" aria-pressed="false" data-fruit="Banana">🍌</button><button class="choice" aria-pressed="false" data-fruit="Mango">🥭</button></div>
+<p><strong>Extras</strong></p><div class="choice-row" id="extraChoices"><button class="choice" aria-pressed="false" data-extra="Chia seeds">Chia seeds +50p</button><button class="choice" aria-pressed="false" data-extra="Oat milk">Oat milk +50p</button></div>
+<div class="price-live" id="builderTotal" aria-live="polite">Small · 350ml — £2.49</div><a class="btn" href="#contact">Build it!</a>
+</div></div></div></section>
+<section class="section" id="about"><div class="wrap footer-grid">
+<div class="info-card"><h3>About Us</h3><p>A wee smoothie brand with a big love for fruit.</p></div>
+<div class="info-card" id="contact"><h3>Contact Us</h3><p>Got a question? <a href="mailto:hello@overturnedsmoothies.co.uk">Get in touch →</a></p></div>
+<div class="info-card"><h3>Our Promise</h3><p>Pure fruit. No fillers. No added sugar.</p></div>
+<div class="info-card follow"><h3>Follow Us!</h3><p>Find Overturned Smoothies on social media.</p></div>
+</div></section>
+</main><footer>© 2026 Overturned Smoothies · Pure fruit. Zero fillers. No added sugar.</footer>
+<script>
+const toggle=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+const sizes={small:{name:'Small',ml:350,price:2.49,height:68},medium:{name:'Medium',ml:500,price:3.49,height:82},large:{name:'Large',ml:700,price:4.49,height:98}};
+let selected='small',extras=new Set(),fruits=new Set();
+function renderBuilder(){const s=sizes[selected];document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===selected)));document.querySelectorAll('[data-extra]').forEach(b=>b.setAttribute('aria-pressed',String(extras.has(b.dataset.extra))));document.querySelectorAll('[data-fruit]').forEach(b=>b.setAttribute('aria-pressed',String(fruits.has(b.dataset.fruit))));document.getElementById('previewCup').style.setProperty('--preview-height',s.height+'px');const extraCost=extras.size*.5;document.getElementById('builderTotal').textContent=s.name+' · '+s.ml+'ml — £'+(s.price+extraCost).toFixed(2)+(fruits.size?' · '+[...fruits].join(', '):'');}
+document.getElementById('sizeChoices').addEventListener('click',e=>{const b=e.target.closest('[data-size]');if(b){selected=b.dataset.size;renderBuilder();}});
+document.getElementById('fruitChoices').addEventListener('click',e=>{const b=e.target.closest('[data-fruit]');if(b){fruits.has(b.dataset.fruit)?fruits.delete(b.dataset.fruit):fruits.add(b.dataset.fruit);renderBuilder();}});
+document.getElementById('extraChoices').addEventListener('click',e=>{const b=e.target.closest('[data-extra]');if(b){extras.has(b.dataset.extra)?extras.delete(b.dataset.extra):extras.add(b.dataset.extra);renderBuilder();}});
+renderBuilder();
+</script>
+</body></html>
