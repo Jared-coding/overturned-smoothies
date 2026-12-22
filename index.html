@@ -843,6 +843,25 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
 @media(min-width:1024px){.overturned-size-chart{padding:0 12px}}
 @media(max-width:768px){.overturned-size-chart{padding:0 4px}}
 @media(max-width:480px){.overturned-size-chart{padding:0}.overturned-size-chart__artwork{width:100%;height:auto}}
+
+
+/* Responsive cup-size chart: real vector cups, proportional sizing, no missing image dependency */
+.size-chart-section{padding-top:3.5rem!important}
+.size-chart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);max-width:1050px;margin:0 auto;align-items:end}
+.size-chart-card{min-width:0;min-height:0;padding:20px 12px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:visible;background:#fffdf8;border:2.5px solid #171414;border-radius:26px 32px 24px 30px;box-shadow:4px 5px 0 #171414}
+.size-chart-card:nth-child(2){transform:translateY(-9px) rotate(.3deg)}
+.size-chart-card:nth-child(3){transform:rotate(-.3deg)}
+.chart-label{position:relative;margin:0;color:#171414;font-size:clamp(1.25rem,2.3vw,1.8rem);line-height:1.1;font-weight:400}
+.chart-label small{display:block;margin-top:5px;font-size:.85em}
+.chart-cup{display:flex;align-items:flex-end;justify-content:center;width:100%;height:220px;margin:12px auto 0}
+.chart-cup .smoothie-cup-art{display:block;width:auto;max-width:100%;height:100%;overflow:visible;filter:none}
+.size-small .chart-cup{height:158px}
+.size-medium .chart-cup{height:185px}
+.size-large .chart-cup{height:212px}
+.chart-price{margin:12px 0 0;color:#171414;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:400;line-height:1.1}
+@media(max-width:700px){.size-chart-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.size-chart-card{padding:14px 5px 13px;border-width:2px;box-shadow:2px 3px 0 #171414;border-radius:16px 20px 15px 18px}.size-chart-card:nth-child(2){transform:translateY(-5px) rotate(.2deg)}.chart-label{font-size:clamp(.95rem,3.8vw,1.25rem)}.chart-label small{font-size:.78em}.chart-cup{height:150px;margin-top:8px}.size-small .chart-cup{height:105px}.size-medium .chart-cup{height:125px}.size-large .chart-cup{height:145px}.chart-price{font-size:clamp(1.15rem,4.4vw,1.65rem);margin-top:8px}}
+@media(max-width:360px){.size-chart-card{padding-left:3px;padding-right:3px}.chart-label{font-size:.88rem}.chart-cup{height:130px}.size-small .chart-cup{height:94px}.size-medium .chart-cup{height:110px}.size-large .chart-cup{height:126px}}
+
 </style>
 </head>
 <body>
@@ -887,19 +906,67 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
     </div>
   </section>
 
-  <!-- HAND-DRAWN SIZE & PRICE GUIDE -->
-  <section id="sizes" class="section-container size-chart-section" aria-label="Our Smoothies and Cup Sizes">
-  <div class="overturned-size-chart">
-    <div class="overturned-size-chart__inner">
-      <img class="overturned-size-chart__artwork"
-        src="/images/overturned-size-chart.webp"
-        alt="Overturned Smoothies size chart: Small 350ml £2.49, Medium 500ml £3.49, Large 700ml £4.49"
-        width="1536" height="1024"
-        loading="lazy"
-        decoding="async">
+  <!-- RESPONSIVE HAND-DRAWN SIZE & PRICE GUIDE -->
+  <section id="sizes" class="section-container size-chart-section" aria-labelledby="size-chart-title">
+    <h2 id="size-chart-title" class="section-head">Our Smoothies</h2>
+    <p class="section-sub">Pick your size. Same fruit. More smoothie.</p>
+    <div class="size-chart-grid" role="list" aria-label="Smoothie cup sizes and prices">
+      <article class="size-chart-card size-small" role="listitem">
+        <h3 class="chart-label">Small <small>350ml</small></h3>
+        <div class="chart-cup" aria-hidden="true">
+          <svg class="smoothie-cup-art" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M112 34 L137 5 Q141 1 146 5 L153 10 L126 43" fill="#fffdf8" stroke="#171414" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M139 8 L146 13 M133 16 L140 21 M127 24 L134 29" stroke="#171414" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 49 L148 49 L129 207 Q127 218 115 219 L65 219 Q53 218 51 207 Z" fill="#fffdf8" stroke="#171414" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M40 76 Q70 70 91 76 T140 75 L124 204 Q123 212 113 213 L67 213 Q58 212 57 203 Z" fill="#ef6a9a"/>
+            <path d="M43 81 Q71 76 91 81 T137 80" fill="none" stroke="#ffd4e2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M47 58 L133 58" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/>
+            <ellipse cx="90" cy="49" rx="60" ry="12" fill="#eee9e1" stroke="#171414" stroke-width="4"/>
+            <ellipse cx="90" cy="49" rx="48" ry="6" fill="#fff" stroke="#171414" stroke-width="2.5"/>
+            <path d="M58 125 Q90 119 122 125 L119 158 Q90 164 61 158 Z" fill="#fffdf8" stroke="#171414" stroke-width="2.5"/>
+            <text x="90" y="146" text-anchor="middle" font-family="Sniglet,cursive" font-size="13" fill="#171414">Overturned</text>
+          </svg>
+        </div>
+        <p class="chart-price">£2.49</p>
+      </article>
+      <article class="size-chart-card size-medium" role="listitem">
+        <h3 class="chart-label">Medium <small>500ml</small></h3>
+        <div class="chart-cup" aria-hidden="true">
+          <svg class="smoothie-cup-art" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M112 34 L137 5 Q141 1 146 5 L153 10 L126 43" fill="#fffdf8" stroke="#171414" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M139 8 L146 13 M133 16 L140 21 M127 24 L134 29" stroke="#171414" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 49 L148 49 L129 207 Q127 218 115 219 L65 219 Q53 218 51 207 Z" fill="#fffdf8" stroke="#171414" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M40 76 Q70 70 91 76 T140 75 L124 204 Q123 212 113 213 L67 213 Q58 212 57 203 Z" fill="#f4cf48"/>
+            <path d="M43 81 Q71 76 91 81 T137 80" fill="none" stroke="#fff0a8" stroke-width="5" stroke-linecap="round"/>
+            <path d="M47 58 L133 58" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/>
+            <ellipse cx="90" cy="49" rx="60" ry="12" fill="#eee9e1" stroke="#171414" stroke-width="4"/>
+            <ellipse cx="90" cy="49" rx="48" ry="6" fill="#fff" stroke="#171414" stroke-width="2.5"/>
+            <path d="M58 125 Q90 119 122 125 L119 158 Q90 164 61 158 Z" fill="#fffdf8" stroke="#171414" stroke-width="2.5"/>
+            <text x="90" y="146" text-anchor="middle" font-family="Sniglet,cursive" font-size="13" fill="#171414">Overturned</text>
+          </svg>
+        </div>
+        <p class="chart-price">£3.49</p>
+      </article>
+      <article class="size-chart-card size-large" role="listitem">
+        <h3 class="chart-label">Large <small>700ml</small></h3>
+        <div class="chart-cup" aria-hidden="true">
+          <svg class="smoothie-cup-art" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M112 34 L137 5 Q141 1 146 5 L153 10 L126 43" fill="#fffdf8" stroke="#171414" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M139 8 L146 13 M133 16 L140 21 M127 24 L134 29" stroke="#171414" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 49 L148 49 L129 207 Q127 218 115 219 L65 219 Q53 218 51 207 Z" fill="#fffdf8" stroke="#171414" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M40 76 Q70 70 91 76 T140 75 L124 204 Q123 212 113 213 L67 213 Q58 212 57 203 Z" fill="#963bd1"/>
+            <path d="M43 81 Q71 76 91 81 T137 80" fill="none" stroke="#d9b4f2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M47 58 L133 58" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/>
+            <ellipse cx="90" cy="49" rx="60" ry="12" fill="#eee9e1" stroke="#171414" stroke-width="4"/>
+            <ellipse cx="90" cy="49" rx="48" ry="6" fill="#fff" stroke="#171414" stroke-width="2.5"/>
+            <path d="M58 125 Q90 119 122 125 L119 158 Q90 164 61 158 Z" fill="#fffdf8" stroke="#171414" stroke-width="2.5"/>
+            <text x="90" y="146" text-anchor="middle" font-family="Sniglet,cursive" font-size="13" fill="#171414">Overturned</text>
+          </svg>
+        </div>
+        <p class="chart-price">£4.49</p>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- SECTION 1: SIGNATURE MENU (2x2 Grid with Mad Scientist Under Tropical Blast) -->
   <section id="menu" class="section-container">
