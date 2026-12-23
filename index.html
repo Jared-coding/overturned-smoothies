@@ -1271,9 +1271,9 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
       document.getElementById('total-price').innerText = `£${total}`;
       document.getElementById('size-label').innerText = `${selectedSizeName} (${selectedVolume})`;
 
-      const names = activeIngredients.map(i => i.name);
-      document.getElementById('ingredients-summary').innerText = names.length > 0 
-        ? names.join(', ') 
+      const names = activeIngredients.map(i => i.name === 'Oat Milk' ? 'Oat milk (replaces dairy milk)' : i.name);
+      document.getElementById('ingredients-summary').innerText = names.length > 0
+        ? names.join(', ')
         : 'Base size price';
     }
   </script>
