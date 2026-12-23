@@ -862,6 +862,25 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
 @media(max-width:700px){.size-chart-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.size-chart-card{padding:14px 5px 13px;border-width:2px;box-shadow:2px 3px 0 #171414;border-radius:16px 20px 15px 18px}.size-chart-card:nth-child(2){transform:translateY(-5px) rotate(.2deg)}.chart-label{font-size:clamp(.95rem,3.8vw,1.25rem)}.chart-label small{font-size:.78em}.chart-cup{height:150px;margin-top:8px}.size-small .chart-cup{height:105px}.size-medium .chart-cup{height:125px}.size-large .chart-cup{height:145px}.chart-price{font-size:clamp(1.15rem,4.4vw,1.65rem);margin-top:8px}}
 @media(max-width:360px){.size-chart-card{padding-left:3px;padding-right:3px}.chart-label{font-size:.88rem}.chart-cup{height:130px}.size-small .chart-cup{height:94px}.size-medium .chart-cup{height:110px}.size-large .chart-cup{height:126px}}
 
+
+/* Header wordmark: clear, balanced Sniglet lettering */
+.logo-text{
+  display:inline-block;
+  font-family:'Sniglet',cursive!important;
+  font-size:clamp(1.05rem,2vw,1.65rem)!important;
+  font-weight:400!important;
+  line-height:1.2!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  white-space:nowrap;
+}
+.logo-text span{
+  font-family:'Sniglet',cursive!important;
+  font-weight:400!important;
+}
+@media(max-width:380px){
+  .logo-text{font-size:1rem!important;letter-spacing:0!important}
+}
 </style>
 </head>
 <body>
@@ -869,7 +888,7 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
   <!-- Navigation -->
   <header>
     <nav class="navbar">
-      <a href="#home" class="logo-text">smothie<span>s</span></a>
+      <a href="#home" class="logo-text">OverTurned <span>Smoothies</span></a>
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#sizes">Sizes & Prices</a></li>\n        <li><a href="#menu">Specialities</a></li>
