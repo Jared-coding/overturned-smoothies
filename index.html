@@ -303,6 +303,7 @@
     .size-price{ font-weight: 900; color: var(--pink-dark); font-size: 1.15rem; display: block; }
 
     .ingredient-group{ margin-bottom: 1.8rem; }
+    .builder-note{ margin-top:.65rem; color:var(--text-muted); font-size:.88rem; font-weight:600; line-height:1.5; }
     .ingredient-label{ font-weight: 900; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.8rem; display: block; letter-spacing: 1px; }
     .ingredients-grid{
       display: grid;
@@ -999,7 +1000,7 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
           <div class="menu-card-img bg-strawberry"><span class="sketch-icon">🍓</span></div>
           <span class="smoothie-tag">SMOOTHIE NO. 1</span>
           <h3>Strawberry N’ Banana</h3>
-          <p class="menu-ingredients">Frozen Strawberries, Frozen Banana, <strong>Milk</strong></p>
+          <p class="menu-ingredients">Frozen Strawberries, Frozen Banana, <strong>Milk</strong> (free oat milk swap available)</p>
           <p class="menu-desc">Just a classic ain’t it?</p>
         </div>
         <button class="btn-action" onclick="alert('Added Strawberry & Banana to your order!')">Select Blend</button>
@@ -1011,7 +1012,7 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
           <div class="menu-card-img bg-tropical"><span class="sketch-icon">🥭</span></div>
           <span class="smoothie-tag">SMOOTHIE NO. 2</span>
           <h3>Tropical Blast</h3>
-          <p class="menu-ingredients">Frozen Mango, Frozen Papaya, Frozen Pineapple, <strong>Milk</strong></p>
+          <p class="menu-ingredients">Frozen Mango, Frozen Papaya, Frozen Pineapple, <strong>Milk</strong> (free oat milk swap available)</p>
           <p class="menu-desc">This’ll take you to your imaginary Hawaii!</p>
         </div>
         <button class="btn-action" onclick="alert('Added Tropical Blast to your order!')">Select Blend</button>
@@ -1023,7 +1024,7 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
           <div class="menu-card-img bg-berry"><span class="sketch-icon">🍇</span></div>
           <span class="smoothie-tag">SMOOTHIE NO. 3</span>
           <h3>Berry Blizzard</h3>
-          <p class="menu-ingredients">Frozen Strawberries, Frozen Blackcurrant, Frozen Raspberries, <strong>Milk</strong></p>
+          <p class="menu-ingredients">Frozen Strawberries, Frozen Blackcurrant, Frozen Raspberries, <strong>Milk</strong> (free oat milk swap available)</p>
           <p class="menu-desc">This is sour, sourlicious!</p>
         </div>
         <button class="btn-action" onclick="alert('Added Berry Blizzard to your order!')">Select Blend</button>
@@ -1034,7 +1035,7 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
           <div class="menu-card-img" style="background: #190a13;"><span class="sketch-icon">🧪</span></div>
           <span class="smoothie-tag" style="background: #401b2f; color: #ff8fb3;">SMOOTHIE NO. 4</span>
           <h3 style="color: #fff;">The Mad Scientist</h3>
-          <p class="menu-ingredients" style="color: #ff8fb3;">Choose your fruit combination, blended with <strong>Milk</strong>.</p>
+          <p class="menu-ingredients" style="color: #ff8fb3;">Choose your fruit combination, blended with <strong>Milk</strong> or a free oat milk swap.</p>
           <p class="menu-desc" style="color: #d1a3b8;">Unleash your creativeness with this!</p>
         </div>
         <a href="https://lab.overturnedsmoothies.co.uk" target="_blank" class="btn-action" style="background: linear-gradient(135deg, #ff6599, #ff9f43); text-align: center; text-decoration: none; display: block;">⚡ Visit Flavor Lab</a>
@@ -1046,7 +1047,7 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
   <!-- SECTION 2: CUSTOM SMOOTHIE STUDIO (Interactive Builder & White Cup) -->
   <section id="builder" class="section-container" style="padding-top: 0;">
     <h2 class="section-head">Custom Smoothie Studio</h2>
-    <p class="section-sub">Select your cup size, pick fresh ingredients, and watch your drink come to life.</p>
+    <p class="section-sub">Select your cup size and fruit. Milk is included by default; choose the free oat milk swap below if you prefer.</p>
 
     <div class="builder-grid">
       <!-- Left Column: Controls -->
@@ -1083,10 +1084,17 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
         </div>
 
         <div class="ingredient-group">
+          <span class="ingredient-label">Milk choice (included):</span>
+          <div class="ingredients-grid">
+            <button class="ing-btn" onclick="toggleIngredient(this, 'Oat Milk', 0, null)"><span class="sketch-icon">🥛</span> Oat Milk — free swap</button>
+          </div>
+          <p class="builder-note">Dairy milk is the default. Selecting oat milk replaces it; it is not an extra ingredient or charge.</p>
+        </div>
+
+        <div class="ingredient-group">
           <span class="ingredient-label">Boosters (+50p each):</span>
           <div class="ingredients-grid">
             <button class="ing-btn" onclick="toggleIngredient(this, 'Chia Seeds', 0.50, null)"><span class="sketch-icon">🌱</span> Chia Seeds</button>
-            <button class="ing-btn" onclick="toggleIngredient(this, 'Oat Milk', 0, null)"><span class="sketch-icon">🥛</span> Oat Milk</button>
             <button class="ing-btn" onclick="toggleIngredient(this, 'Protein', 0.50, null)"><span class="sketch-icon">⚡</span> Protein</button>
           </div>
         </div>
@@ -1148,9 +1156,9 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
 
       <div class="addon-card">
         <div class="addon-icon">🌾</div>
-        <h3>Oat Milk Upgrade</h3>
-        <span class="addon-price" style="color: #00b894;">100% FREE UPGRADE</span>
-        <p>Creamy dairy-free alternative for a silky smoothie texture.</p>
+        <h3>Oat Milk Swap</h3>
+        <span class="addon-price" style="color: #00b894;">FREE ALTERNATIVE</span>
+        <p>Swap the standard dairy milk for oat milk at no extra cost. It replaces the dairy milk rather than being added alongside it.</p>
       </div>
 
       <div class="addon-card">
@@ -1183,7 +1191,7 @@ footer{border-top:3px solid var(--ink)!important;background:var(--paper)!importa
 
     <div class="rule-banner">
       <h3>The Overturned Rule</h3>
-      <p>We take allergen handling seriously, but we cannot guarantee an allergen-free environment. Cross-contact may occur, and ingredients may contain traces of allergens. Please speak to us before ordering if you have a food allergy so we can explain the ingredients and procedures.</p>
+      <p>Our standard smoothies contain dairy milk. Oat milk is available as a free swap, but it does not make a smoothie automatically allergen-free. Cross-contact may occur, and ingredients may contain traces of allergens. Please speak to us before ordering if you have a food allergy so we can explain the ingredients, product labels and handling procedures.</p>
     </div>
   </section>
 
